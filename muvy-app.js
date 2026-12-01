@@ -162,6 +162,7 @@
     const setSlide=(nextIndex)=>{
       activeSlide=(nextIndex+slides.length)%slides.length;
       heroCarousel.dataset.activeSlide=String(activeSlide);
+      heroCarousel.style.setProperty('--hero-slide-offset',`${activeSlide*-100}%`);
       slides.forEach((slide,index)=>{
         const active=index===activeSlide;
         slide.classList.toggle('is-active',active);

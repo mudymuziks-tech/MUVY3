@@ -1,7 +1,5 @@
 .notification-shell{width:min(100%,1080px);padding-bottom:120px}
 .notification-page-header{position:relative;display:flex;min-height:78px;align-items:center;gap:16px;margin:0 -24px;padding:0 24px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(8,6,17,.4)}
-.notification-back{display:grid;width:40px;height:40px;place-items:center;border:1px solid rgba(255,255,255,.13);border-radius:50%;background:rgba(255,255,255,.04);color:#f8f5ff}
-.notification-back svg{width:21px;height:21px}
 .notification-page-header .muvy-wordmark{font-size:1.55rem}
 .notification-header-title{margin:0;color:#f8f5ff;font-size:1rem;font-weight:800;letter-spacing:.02em}
 .notification-header-label{margin-left:auto;color:#9e94ad;font-size:.62rem;font-weight:800;letter-spacing:.16em}
@@ -25,7 +23,6 @@
 .notification-item-copy time{display:block;margin-top:8px;color:#81798e;font-size:.66rem}
 .notification-unread-dot{width:8px;height:8px;margin-top:7px;border-radius:50%;background:#c385ff;box-shadow:0 0 10px rgba(195,133,255,.7)}
 html[data-theme="light"] .notification-page-header{border-bottom-color:rgba(42,39,58,.12);background:rgba(250,248,243,.4)}
-html[data-theme="light"] .notification-back{border-color:rgba(45,42,59,.14);background:#ffffff80;color:#282638}
 html[data-theme="light"] .notification-header-label{color:#686778}
 html[data-theme="light"] .notification-state{border-color:rgba(45,42,59,.12);background:radial-gradient(ellipse at 50% 30%,rgba(133,64,195,.09),transparent 53%),#fff9}
 html[data-theme="light"] .notification-state h2,html[data-theme="light"] .notification-item-copy strong{color:#282638}

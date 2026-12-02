@@ -3,7 +3,7 @@
 :root[data-theme="dark"] { color-scheme: dark; }
 
 html[data-theme="dark"] :is(body.home-body, body.explore-body) {
-  background: #070d18 !important;
+  background: #080611 !important;
 }
 
 html[data-theme="light"] body,

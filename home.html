@@ -11,7 +11,7 @@
 <div class="muvy-shell" id="home">
   <header class="muvy-header">
     <div class="brand-side"><button class="menu-trigger" id="app-menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="app-menu-panel"><span></span><span></span><span></span></button><a class="muvy-wordmark" href="home.html" aria-label="MUVY home">MU<span>V</span>Y</a></div>
-    <div class="header-actions"><a class="header-icon notification-button" href="notifications.html" aria-label="Notifications"><img src="images/nav%20tools/notifications_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt=""></a><a class="avatar-link" href="profile.html" aria-label="Your profile"><span class="avatar-fallback">M</span></a></div>
+    <div class="header-actions"><a class="avatar-link" href="profile.html" aria-label="Your profile"><span class="avatar-fallback">M</span></a></div>
   </header>
   <nav class="muvy-menu" id="app-menu-panel" hidden aria-label="Secondary navigation">
   </nav>
@@ -21,37 +21,22 @@
       <p>What would you like to do today?</p>
     </section>
     <section class="home-hero" aria-label="MUVY promotional features" data-hero-carousel>
-      <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-slides">
-        <article class="hero-slide is-active" data-hero-slide aria-labelledby="hero-title-ai" aria-hidden="false">
-          <div class="hero-copy">
-            <span class="hero-kicker">MUVY · AI DISCOVERY</span>
-            <h1 id="hero-title-ai">Can’t remember a movie? Ask MUVY AI.</h1>
-            <p>Describe a scene or story to find the movie — and what to watch next.</p>
-            <a class="hero-cta" href="ai.html">Try MUVY AI <span>›</span></a>
-          </div>
-          <div class="hero-product-visual hero-ai-visual" aria-hidden="true">
-            <div class="hero-ai-art">
-              <img class="hero-scene-photo" src="images/hero-ai-discovery.png" alt="">
-            </div>
-          </div>
+        <article class="hero-slide is-active" data-hero-slide aria-hidden="false">
+          <a class="hero-billboard-link" href="ai.html">
+            <img class="hero-billboard-image" src="images/hero-ai-discovery.png" alt="MUVY AI conversational movie discovery and recommendations" width="1080" height="607" decoding="async">
+          </a>
         </article>
-        <article class="hero-slide" data-hero-slide aria-labelledby="hero-title-sound" aria-hidden="true">
-          <div class="hero-copy">
-            <span class="hero-kicker">MUVY · AUDIO RECOGNITION</span>
-            <h1 id="hero-title-sound">Hear a moment. Find its movie.</h1>
-            <p>Let MUVY identify a movie from the audio around you.</p>
-            <a class="hero-cta" href="recognize.html#audio-choice">Recognise a sound <span>›</span></a>
-          </div>
-          <div class="hero-product-visual hero-sound-visual" aria-hidden="true">
-            <img class="hero-sound-screen" src="images/hero-sound-recognition.png" alt="">
-          </div>
+        <article class="hero-slide" data-hero-slide aria-hidden="true">
+          <a class="hero-billboard-link" href="recognize.html#audio-choice" tabindex="-1">
+            <img class="hero-billboard-image" src="images/hero-sound-recognition.png" alt="MUVY audio recognition identifies movies through surrounding audio" width="1080" height="607" decoding="async">
+          </a>
         </article>
       </div>
     </section>
 
     <section class="home-section recommendations" aria-labelledby="recommendations-title">
-      <div class="section-title-row"><div><h2 id="recommendations-title">RECOMMENDED FOR YOU</h2><p>Picked around your taste</p></div><a href="recommendations.html">View all <span>→</span></a></div>
+      <div class="section-title-row"><div><h2 id="recommendations-title">Recommended For You</h2></div><a href="recommendations.html">View all</a></div>
       <div class="coverflow" data-coverflow aria-label="AI recommended movies">
         <article class="cover-card"><a class="movie-card cover-link" data-title="Jumanji: The Next Level" data-year="2019" data-genres="Adventure, Comedy" href="movie-profile.html"><img class="poster-art" src="images/268a8853-9600-4764-a7ee-4a80a453b72c%20-%20Copy.jfif" alt="Jumanji: The Next Level poster"><span class="cover-caption">Jumanji: The Next Level</span></a><button class="bookmark-toggle" type="button" aria-label="Save Jumanji: The Next Level" data-bookmark="Jumanji: The Next Level"></button></article>
         <article class="cover-card cover-focus"><a class="movie-card cover-link" data-title="Wakanda Forever" data-year="2022" data-genres="Action, Adventure, Drama" href="movie-profile.html"><img class="poster-art" src="images/6a25f44e-59f5-4c21-b903-0172a0dd2059%20-%20Copy.jfif" alt="Wakanda Forever poster"><span class="cover-caption">Wakanda Forever</span></a><button class="bookmark-toggle" type="button" aria-label="Save Wakanda Forever" data-bookmark="Wakanda Forever"></button></article>
@@ -66,7 +51,7 @@
     </section>
 
     <section class="home-section trending-section" aria-labelledby="trending-title">
-      <div class="section-title-row"><div><h2 id="trending-title"><span class="section-glyph fire">♨</span> Trending This Week</h2><p>What's catching attention</p></div><a href="trending.html">View all <span>→</span></a></div>
+      <div class="section-title-row"><div><h2 id="trending-title"> Trending This Week</h2></div><a href="trending.html">View all</a></div>
       <div class="trending-rail" aria-label="Trending movies" tabindex="0">
         <article class="trend-card"><a class="movie-card trend-link" data-title="Sinners" href="movie-profile.html"><img class="poster-art" src="images/6b65c239-aa8a-4105-a81b-e0ef9cfa503d%20-%20Copy.jfif" alt="Sinners poster"><span>Sinners</span></a><button class="bookmark-toggle" type="button" aria-label="Save Sinners" data-bookmark="Sinners"></button></article>
         <article class="trend-card"><a class="movie-card trend-link" data-title="Peaky Blinders 2" href="movie-profile.html"><img class="poster-art" src="images/8c6ef1d2-7ffb-4b93-ab07-5db127913e99.jfif" alt="Peaky Blinders 2 poster"><span>Peaky Blinders 2</span></a><button class="bookmark-toggle" type="button" aria-label="Save Peaky Blinders 2" data-bookmark="Peaky Blinders 2"></button></article>
@@ -75,7 +60,7 @@
       </div>
     </section>
   </main>
-  <nav class="floating-nav" aria-label="Primary navigation"><a class="active" href="home.html" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg></span><span>Home</span></a><a href="recognize.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="11" r="3.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m14.5 13.5 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Discover</span></a><a href="ai.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/><path d="m19 2 .7 2.3L22 5l-2.3.7L19 8l-.7-2.3L16 5l2.3-.7z" fill="currentColor"/></svg></span><span>AI</span></a></nav>
+  <nav class="floating-nav" aria-label="Primary navigation"><a class="active" href="home.html" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg></span><span>Home</span></a><a href="recognize.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="11" r="3.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m14.5 13.5 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Discover</span></a><a href="notifications.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Notifications</span></a></nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <dialog class="capture-dialog" id="capture-dialog" aria-labelledby="capture-title"><div class="capture-sheet"><div class="capture-heading"><div><p class="capture-eyebrow">Identify a movie</p><h2 id="capture-title">Choose how to capture</h2></div><button class="capture-close" id="capture-close" type="button">Close</button></div><div class="capture-options" id="capture-options"><button class="capture-option" id="screen-record-option" type="button"><span class="capture-option-icon">▣</span><span><strong>Screen capture</strong><small>Record the movie playing on your screen.</small></span></button><button class="capture-option" id="back-camera-option" type="button"><span class="capture-option-icon">◎</span><span><strong>Open back camera</strong><small>Capture a scene from another screen.</small></span></button></div><div class="capture-live" id="capture-live" hidden><div class="capture-preview"><video id="capture-video" playsinline muted></video><p id="capture-preview-empty">Your preview will appear here.</p></div><p class="capture-status" id="capture-status" role="status" aria-live="polite"></p><div class="capture-controls"><button class="capture-secondary" id="stop-capture" type="button" hidden>Stop capture</button><button class="capture-secondary" id="camera-record" type="button" hidden>Record clip</button><button class="capture-primary" id="identify-capture" type="button" hidden>Identify clip</button></div></div></div></dialog>
 </div>

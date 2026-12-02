@@ -1,13 +1,20 @@
-// BACK CONTROLS: use browser history when available and preserve each link's direct-entry fallback.
-const appBackControls = document.querySelectorAll('[data-app-back]');
+const currentPageUrl = new URL(window.location.href);
+const previousPageUrl = document.referrer ? new URL(document.referrer) : null;
+const previousPageIsInApp = previousPageUrl
+  && previousPageUrl.href !== currentPageUrl.href
+  && previousPageUrl.protocol === currentPageUrl.protocol
+  && (currentPageUrl.protocol === 'file:'
+    ? new URL('.', previousPageUrl).pathname === new URL('.', currentPageUrl).pathname
+    : previousPageUrl.origin === currentPageUrl.origin);
 
-appBackControls.forEach((control) => {
-  if (control.dataset.appBackBound === 'true') return;
-  control.dataset.appBackBound = 'true';
-  if (control.tagName === 'BUTTON') control.hidden = window.history.length <= 1;
-
+document.querySelectorAll('[data-app-back]').forEach((control) => {
   control.addEventListener('click', (event) => {
-    if (window.history.length <= 1) return;
+    if (control.hasAttribute('data-app-back-history') && window.history.length > 1) {
+      event.preventDefault();
+      window.history.back();
+      return;
+    }
+    if (!previousPageIsInApp || window.history.length <= 1) return;
     event.preventDefault();
     window.history.back();
   });

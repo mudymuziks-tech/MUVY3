@@ -174,6 +174,179 @@ const localizedPageTitles = {
   sw: {'Language | MUVY':'Lugha | MUVY'},
 };
 
+const localizedUiKeys = [
+  'AI Chat', 'Describe a movie, scene or mood…', 'Send message', 'Message MUVY AI',
+  'Find the movie in a moment.', 'Sound recognition', 'Clip upload', 'Identify a movie',
+  'Recognize another', 'Identified', "We couldn't match this clip yet", 'Movie title',
+  'Identifying...', 'Matching this clip against MUVY’s movie catalog.', 'Cancel',
+  'Rate Our App', 'Terms and Conditions', 'Your space', 'Not available yet',
+  'Edit Profile', 'Linked Accounts', 'Content Preferences', 'About MUVY',
+  'Upgrade options', 'Privacy & Security', 'MUVY Information',
+  'MUVY AI discovery is being connected. Your prompt is ready for the discovery engine in a later integration step.',
+  'Choose a short video from your device.', 'Listen to a scene and find the movie.',
+];
+
+const localizedUiValues = {
+  es: ['Chat con IA','Describe una película, una escena o un ambiente…','Enviar mensaje','Enviar mensaje a MUVY AI','Encuentra la película en un instante.','Reconocimiento de sonido','Subir clip','Identificar una película','Reconocer otra','Identificada','Aún no pudimos identificar este clip','Título de la película','Identificando…','Buscando este clip en el catálogo de películas de MUVY.','Cancelar','Califica nuestra app','Términos y condiciones','Tu espacio','Aún no disponible','Editar perfil','Cuentas vinculadas','Preferencias de contenido','Acerca de MUVY','Opciones de actualización','Privacidad y seguridad','Información de MUVY','MUVY AI aún no está conectado. Tu solicitud está lista para una futura integración.','Elige un video corto de tu dispositivo.','Escucha una escena para encontrar la película.'],
+  fr: ['Chat IA','Décrivez un film, une scène ou une ambiance…','Envoyer le message','Envoyer un message à MUVY AI','Trouvez le film en un instant.','Reconnaissance audio','Importer un extrait','Identifier un film','En reconnaître un autre','Identifié','Nous n’avons pas encore trouvé ce film','Titre du film','Identification…','Recherche de cet extrait dans le catalogue de films MUVY.','Annuler','Évaluer notre application','Conditions générales','Votre espace','Pas encore disponible','Modifier le profil','Comptes associés','Préférences de contenu','À propos de MUVY','Options de mise à niveau','Confidentialité et sécurité','Informations MUVY','MUVY AI n’est pas encore connecté. Votre demande est prête pour une intégration ultérieure.','Choisissez une courte vidéo sur votre appareil.','Écoutez une scène pour trouver le film.'],
+  de: ['KI-Chat','Beschreibe einen Film, eine Szene oder eine Stimmung…','Nachricht senden','Nachricht an MUVY AI senden','Finde den Film im Handumdrehen.','Audioerkennung','Clip hochladen','Film erkennen','Weiteren Film erkennen','Erkannt','Dieser Clip konnte noch nicht zugeordnet werden','Filmtitel','Wird erkannt…','Dieser Clip wird mit dem MUVY-Filmkatalog abgeglichen.','Abbrechen','App bewerten','Nutzungsbedingungen','Dein Bereich','Noch nicht verfügbar','Profil bearbeiten','Verknüpfte Konten','Inhaltseinstellungen','Über MUVY','Upgrade-Optionen','Datenschutz und Sicherheit','MUVY-Informationen','MUVY AI ist noch nicht verbunden. Deine Anfrage ist für eine spätere Integration bereit.','Wähle ein kurzes Video von deinem Gerät.','Höre eine Szene, um den Film zu finden.'],
+  pt: ['Chat com IA','Descreva um filme, cena ou clima…','Enviar mensagem','Enviar mensagem para o MUVY AI','Encontre o filme em instantes.','Reconhecimento de áudio','Enviar clipe','Identificar um filme','Reconhecer outro','Identificado','Ainda não foi possível identificar este clipe','Título do filme','Identificando…','Comparando este clipe com o catálogo de filmes do MUVY.','Cancelar','Avalie nosso app','Termos e condições','Seu espaço','Ainda não disponível','Editar perfil','Contas vinculadas','Preferências de conteúdo','Sobre o MUVY','Opções de upgrade','Privacidade e segurança','Informações do MUVY','O MUVY AI ainda não está conectado. Sua solicitação está pronta para uma integração futura.','Escolha um vídeo curto do seu dispositivo.','Ouça uma cena para encontrar o filme.'],
+  ar: ['دردشة الذكاء الاصطناعي','صِف فيلمًا أو مشهدًا أو أجواءً…','إرسال رسالة','إرسال رسالة إلى MUVY AI','اعثر على الفيلم في لحظات.','التعرّف على الصوت','رفع مقطع','التعرّف على فيلم','التعرّف على فيلم آخر','تم التعرّف','لم نتمكن من مطابقة هذا المقطع بعد','عنوان الفيلم','جارٍ التعرّف…','جارٍ مطابقة المقطع مع كتالوج أفلام MUVY.','إلغاء','قيّم تطبيقنا','الشروط والأحكام','مساحتك','غير متاح بعد','تعديل الملف الشخصي','الحسابات المرتبطة','تفضيلات المحتوى','حول MUVY','خيارات الترقية','الخصوصية والأمان','معلومات MUVY','لم يتم ربط MUVY AI بعد. طلبك جاهز للتكامل مستقبلًا.','اختر فيديو قصيرًا من جهازك.','استمع إلى مشهد للعثور على الفيلم.'],
+  'zh-Hans': ['AI 聊天','描述一部电影、一个场景或一种心情…','发送消息','向 MUVY AI 发送消息','即刻找到这部电影。','音频识别','上传片段','识别电影','再识别一部','已识别','暂时无法匹配此片段','电影名称','正在识别…','正在将片段与 MUVY 电影目录进行匹配。','取消','为应用评分','条款与条件','你的空间','暂不可用','编辑个人资料','关联账户','内容偏好','关于 MUVY','升级选项','隐私与安全','MUVY 信息','MUVY AI 尚未接入。你的请求已准备好，等待后续集成。','从设备中选择一段短视频。','聆听场景音频以查找电影。'],
+  hi: ['AI चैट','किसी फ़िल्म, दृश्य या मनोदशा का वर्णन करें…','संदेश भेजें','MUVY AI को संदेश भेजें','फ़िल्म को तुरंत खोजें।','ऑडियो पहचान','क्लिप अपलोड करें','फ़िल्म पहचानें','एक और पहचानें','पहचान लिया गया','इस क्लिप का मिलान अभी नहीं हो पाया','फ़िल्म का शीर्षक','पहचान हो रही है…','इस क्लिप का MUVY फ़िल्म कैटलॉग से मिलान हो रहा है।','रद्द करें','हमारे ऐप को रेट करें','नियम और शर्तें','आपकी जगह','अभी उपलब्ध नहीं','प्रोफ़ाइल संपादित करें','लिंक किए गए खाते','सामग्री प्राथमिकताएँ','MUVY के बारे में','अपग्रेड विकल्प','गोपनीयता और सुरक्षा','MUVY जानकारी','MUVY AI अभी कनेक्ट नहीं है। आपका अनुरोध भविष्य के एकीकरण के लिए तैयार है।','अपने डिवाइस से छोटा वीडियो चुनें।','फ़िल्म खोजने के लिए दृश्य सुनें।'],
+  ja: ['AIチャット','映画、シーン、または気分を説明してください…','メッセージを送信','MUVY AIにメッセージを送信','すぐに映画を見つけましょう。','音声認識','クリップをアップロード','映画を認識','別の映画を認識','認識済み','このクリップはまだ特定できませんでした','映画タイトル','認識中…','このクリップをMUVYの映画カタログと照合しています。','キャンセル','アプリを評価','利用規約','あなたのスペース','まだ利用できません','プロフィールを編集','連携済みアカウント','コンテンツ設定','MUVYについて','アップグレードのオプション','プライバシーとセキュリティ','MUVY情報','MUVY AIはまだ接続されていません。リクエストは今後の連携に備えて準備されています。','端末から短い動画を選択してください。','シーンを聞いて映画を見つけます。'],
+  ko: ['AI 채팅','영화, 장면 또는 분위기를 설명해 주세요…','메시지 보내기','MUVY AI에 메시지 보내기','영화를 바로 찾아보세요.','오디오 인식','클립 업로드','영화 인식','다른 영화 인식','인식 완료','아직 이 클립을 찾지 못했습니다','영화 제목','인식 중…','MUVY 영화 카탈로그에서 이 클립을 찾고 있습니다.','취소','앱 평가하기','이용 약관','나만의 공간','아직 이용할 수 없음','프로필 편집','연결된 계정','콘텐츠 환경설정','MUVY 소개','업그레이드 옵션','개인정보 및 보안','MUVY 정보','MUVY AI가 아직 연결되지 않았습니다. 요청은 향후 연동을 위해 준비되었습니다.','기기에서 짧은 동영상을 선택하세요.','장면을 듣고 영화를 찾아보세요.'],
+  it: ['Chat IA','Descrivi un film, una scena o un’atmosfera…','Invia messaggio','Invia un messaggio a MUVY AI','Trova il film in un attimo.','Riconoscimento audio','Carica clip','Identifica un film','Identificalo di nuovo','Identificato','Non è stato possibile abbinare questa clip','Titolo del film','Identificazione…','Confronto della clip con il catalogo film MUVY.','Annulla','Valuta la nostra app','Termini e condizioni','Il tuo spazio','Non ancora disponibile','Modifica profilo','Account collegati','Preferenze dei contenuti','Informazioni su MUVY','Opzioni di upgrade','Privacy e sicurezza','Informazioni MUVY','MUVY AI non è ancora collegato. La richiesta è pronta per una futura integrazione.','Scegli un breve video dal dispositivo.','Ascolta una scena per trovare il film.'],
+  sw: ['Gumzo la AI','Eleza filamu, tukio au hali ya hisia…','Tuma ujumbe','Tuma ujumbe kwa MUVY AI','Pata filamu mara moja.','Utambuzi wa sauti','Pakia klipu','Tambua filamu','Tambua nyingine','Imetambuliwa','Klipu hii haikulinganishwa bado','Jina la filamu','Inatambua…','Inalinganisha klipu hii na katalogi ya filamu ya MUVY.','Ghairi','Kadiria programu yetu','Sheria na masharti','Nafasi yako','Haipatikani bado','Hariri wasifu','Akaunti zilizounganishwa','Mapendeleo ya maudhui','Kuhusu MUVY','Chaguo za kuboresha','Faragha na usalama','Taarifa za MUVY','MUVY AI bado haijaunganishwa. Ombi lako liko tayari kwa muunganisho wa baadaye.','Chagua video fupi kutoka kwenye kifaa chako.','Sikiliza tukio ili kupata filamu.'],
+};
+
+const localizedUiStrings = Object.fromEntries(Object.entries(localizedUiValues).map(([language, values]) => {
+  if (values.length !== localizedUiKeys.length) {
+    throw new Error(`Invalid UI translation count for ${language}: ${values.length}`);
+  }
+  return [language, Object.fromEntries(localizedUiKeys.map((key, index) => [key, values[index]]))];
+}));
+
+const localizedChatValues = {
+  es: {'Start a conversation':'Inicia una conversación','Ask about a movie or attach a screenshot.':'Pregunta por una película o adjunta una captura.','Screenshot recognition works when available; text chat isn’t connected yet.':'El reconocimiento de capturas estará disponible cuando se configure; el chat de texto aún no está conectado.','Image preview':'Vista previa de la imagen','Remove attachment':'Eliminar archivo adjunto','Choose a JPG, PNG, or WebP image.':'Elige una imagen JPG, PNG o WebP.','Images must be 10 MB or smaller.':'Las imágenes deben pesar 10 MB o menos.','This image could not be previewed.':'No se pudo mostrar la vista previa de esta imagen.','Movie recognition isn’t configured here. The image wasn’t sent.':'El reconocimiento de películas no está configurado aquí. No se envió la imagen.','I couldn’t confidently identify a movie in this image.':'No pude identificar una película con seguridad en esta imagen.','I couldn’t process this image. Please try again later.':'No pude procesar esta imagen. Inténtalo de nuevo más tarde.','Text chat isn’t connected yet. Your message wasn’t sent for AI processing.':'El chat de texto aún no está conectado. Tu mensaje no se envió para que lo procese la IA.','Checking screenshot with MUVY movie recognition…':'Analizando la captura con el reconocimiento de películas de MUVY…','Verified movie:':'Película identificada:','Possible match:':'Posible coincidencia:','Attached image':'Imagen adjunta','Attach image':'Adjuntar imagen','AI Chat':'Chat con IA','Describe a movie, scene or mood…':'Describe una película, una escena o un ambiente…','Message MUVY AI':'Enviar un mensaje a MUVY AI','Send message':'Enviar mensaje'},
+  fr: {'Start a conversation':'Commencez une conversation','Ask about a movie or attach a screenshot.':'Posez une question sur un film ou joignez une capture d’écran.','Screenshot recognition works when available; text chat isn’t connected yet.':'La reconnaissance des captures sera disponible une fois configurée ; le chat textuel n’est pas encore connecté.','Image preview':'Aperçu de l’image','Remove attachment':'Supprimer la pièce jointe','Choose a JPG, PNG, or WebP image.':'Choisissez une image JPG, PNG ou WebP.','Images must be 10 MB or smaller.':'Les images doivent faire 10 Mo ou moins.','This image could not be previewed.':'L’aperçu de cette image est impossible.','Movie recognition isn’t configured here. The image wasn’t sent.':'La reconnaissance de films n’est pas configurée ici. L’image n’a pas été envoyée.','I couldn’t confidently identify a movie in this image.':'Impossible d’identifier un film avec certitude dans cette image.','I couldn’t process this image. Please try again later.':'Impossible de traiter cette image. Veuillez réessayer plus tard.','Text chat isn’t connected yet. Your message wasn’t sent for AI processing.':'Le chat textuel n’est pas encore connecté. Votre message n’a pas été envoyé à l’IA.','Checking screenshot with MUVY movie recognition…':'Analyse de la capture avec la reconnaissance de films MUVY…','Verified movie:':'Film identifié :','Possible match:':'Correspondance possible :','Attached image':'Image jointe','Attach image':'Joindre une image','AI Chat':'Chat IA','Describe a movie, scene or mood…':'Décrivez un film, une scène ou une ambiance…','Message MUVY AI':'Envoyer un message à MUVY AI','Send message':'Envoyer le message'},
+  de: {'Start a conversation':'Unterhaltung starten','Ask about a movie or attach a screenshot.':'Frage nach einem Film oder füge einen Screenshot hinzu.','Screenshot recognition works when available; text chat isn’t connected yet.':'Die Screenshot-Erkennung funktioniert, sobald sie eingerichtet ist; der Textchat ist noch nicht verbunden.','Image preview':'Bildvorschau','Remove attachment':'Anhang entfernen','Choose a JPG, PNG, or WebP image.':'Wähle ein JPG-, PNG- oder WebP-Bild.','Images must be 10 MB or smaller.':'Bilder dürfen höchstens 10 MB groß sein.','This image could not be previewed.':'Für dieses Bild konnte keine Vorschau erstellt werden.','Movie recognition isn’t configured here. The image wasn’t sent.':'Die Filmerkennung ist hier nicht eingerichtet. Das Bild wurde nicht gesendet.','I couldn’t confidently identify a movie in this image.':'Ich konnte in diesem Bild keinen Film sicher erkennen.','I couldn’t process this image. Please try again later.':'Dieses Bild konnte nicht verarbeitet werden. Bitte versuche es später erneut.','Text chat isn’t connected yet. Your message wasn’t sent for AI processing.':'Der Textchat ist noch nicht verbunden. Deine Nachricht wurde nicht zur KI-Verarbeitung gesendet.','Checking screenshot with MUVY movie recognition…':'Screenshot wird mit der MUVY-Filmerkennung geprüft…','Verified movie:':'Erkannter Film:','Possible match:':'Mögliche Übereinstimmung:','Attached image':'Angehängtes Bild','Attach image':'Bild anhängen','AI Chat':'KI-Chat','Describe a movie, scene or mood…':'Beschreibe einen Film, eine Szene oder eine Stimmung…','Message MUVY AI':'Nachricht an MUVY AI','Send message':'Nachricht senden'},
+  pt: {'Start a conversation':'Inicie uma conversa','Ask about a movie or attach a screenshot.':'Pergunte sobre um filme ou anexe uma captura de tela.','Screenshot recognition works when available; text chat isn’t connected yet.':'O reconhecimento de capturas funcionará quando estiver configurado; o chat de texto ainda não está conectado.','Image preview':'Prévia da imagem','Remove attachment':'Remover anexo','Choose a JPG, PNG, or WebP image.':'Escolha uma imagem JPG, PNG ou WebP.','Images must be 10 MB or smaller.':'As imagens devem ter até 10 MB.','This image could not be previewed.':'Não foi possível visualizar esta imagem.','Movie recognition isn’t configured here. The image wasn’t sent.':'O reconhecimento de filmes não está configurado aqui. A imagem não foi enviada.','I couldn’t confidently identify a movie in this image.':'Não consegui identificar um filme com segurança nesta imagem.','I couldn’t process this image. Please try again later.':'Não consegui processar esta imagem. Tente novamente mais tarde.','Text chat isn’t connected yet. Your message wasn’t sent for AI processing.':'O chat de texto ainda não está conectado. Sua mensagem não foi enviada para processamento por IA.','Checking screenshot with MUVY movie recognition…':'Verificando a captura com o reconhecimento de filmes do MUVY…','Verified movie:':'Filme identificado:','Possible match:':'Possível correspondência:','Attached image':'Imagem anexada','Attach image':'Anexar imagem','AI Chat':'Chat com IA','Describe a movie, scene or mood…':'Descreva um filme, cena ou clima…','Message MUVY AI':'Enviar mensagem para o MUVY AI','Send message':'Enviar mensagem'},
+  ar: {'Start a conversation':'ابدأ محادثة','Ask about a movie or attach a screenshot.':'اسأل عن فيلم أو أرفق لقطة شاشة.','Screenshot recognition works when available; text chat isn’t connected yet.':'سيعمل التعرّف على لقطات الشاشة عند إعداده؛ دردشة النص غير متصلة بعد.','Image preview':'معاينة الصورة','Remove attachment':'إزالة المرفق','Choose a JPG, PNG, or WebP image.':'اختر صورة بصيغة JPG أو PNG أو WebP.','Images must be 10 MB or smaller.':'يجب ألا يتجاوز حجم الصور 10 ميغابايت.','This image could not be previewed.':'تعذّرت معاينة هذه الصورة.','Movie recognition isn’t configured here. The image wasn’t sent.':'لم يتم إعداد التعرّف على الأفلام هنا. لم تُرسل الصورة.','I couldn’t confidently identify a movie in this image.':'تعذّر تحديد فيلم في هذه الصورة بثقة.','I couldn’t process this image. Please try again later.':'تعذّرت معالجة هذه الصورة. يُرجى المحاولة لاحقًا.','Text chat isn’t connected yet. Your message wasn’t sent for AI processing.':'دردشة النص غير متصلة بعد. لم تُرسل رسالتك لمعالجتها بالذكاء الاصطناعي.','Checking screenshot with MUVY movie recognition…':'جارٍ فحص لقطة الشاشة باستخدام التعرّف على الأفلام من MUVY…','Verified movie:':'الفيلم المحدد:','Possible match:':'تطابق محتمل:','Attached image':'صورة مرفقة','Attach image':'إرفاق صورة','AI Chat':'دردشة الذكاء الاصطناعي','Describe a movie, scene or mood…':'صِف فيلمًا أو مشهدًا أو أجواءً…','Message MUVY AI':'أرسل رسالة إلى MUVY AI','Send message':'إرسال رسالة'},
+  'zh-Hans': {'Start a conversation':'开始对话','Ask about a movie or attach a screenshot.':'询问电影，或附上一张截图。','Screenshot recognition works when available; text chat isn’t connected yet.':'截图识别配置完成后即可使用；文字聊天尚未接入。','Image preview':'图片预览','Remove attachment':'移除附件','Choose a JPG, PNG, or WebP image.':'请选择 JPG、PNG 或 WebP 图片。','Images must be 10 MB or smaller.':'图片大小不能超过 10 MB。','This image could not be previewed.':'无法预览此图片。','Movie recognition isn’t configured here. The image wasn’t sent.':'此处尚未配置电影识别，图片未发送。','I couldn’t confidently identify a movie in this image.':'无法从这张图片中准确识别电影。','I couldn’t process this image. Please try again later.':'无法处理此图片，请稍后重试。','Text chat isn’t connected yet. Your message wasn’t sent for AI processing.':'文字聊天尚未接入，你的消息未发送给 AI 处理。','Checking screenshot with MUVY movie recognition…':'正在使用 MUVY 电影识别检查截图…','Verified movie:':'已确认电影：','Possible match:':'可能匹配：','Attached image':'已附图片','Attach image':'附加图片','AI Chat':'AI 聊天','Describe a movie, scene or mood…':'描述电影、场景或心情…','Message MUVY AI':'发送消息给 MUVY AI','Send message':'发送消息'},
+  hi: {'Start a conversation':'बातचीत शुरू करें','Ask about a movie or attach a screenshot.':'किसी फ़िल्म के बारे में पूछें या स्क्रीनशॉट जोड़ें।','Screenshot recognition works when available; text chat isn’t connected yet.':'स्क्रीनशॉट पहचान कॉन्फ़िगर होने पर काम करेगी; टेक्स्ट चैट अभी कनेक्ट नहीं है।','Image preview':'छवि पूर्वावलोकन','Remove attachment':'अटैचमेंट हटाएँ','Choose a JPG, PNG, or WebP image.':'JPG, PNG या WebP छवि चुनें।','Images must be 10 MB or smaller.':'छवि का आकार 10 MB या उससे कम होना चाहिए।','This image could not be previewed.':'इस छवि का पूर्वावलोकन नहीं किया जा सका।','Movie recognition isn’t configured here. The image wasn’t sent.':'यहाँ फ़िल्म पहचान कॉन्फ़िगर नहीं है। छवि नहीं भेजी गई।','I couldn’t confidently identify a movie in this image.':'इस छवि में फ़िल्म की पक्की पहचान नहीं हो सकी।','I couldn’t process this image. Please try again later.':'इस छवि को संसाधित नहीं किया जा सका। कृपया बाद में फिर प्रयास करें।','Text chat isn’t connected yet. Your message wasn’t sent for AI processing.':'टेक्स्ट चैट अभी कनेक्ट नहीं है। आपका संदेश AI प्रसंस्करण के लिए नहीं भेजा गया।','Checking screenshot with MUVY movie recognition…':'MUVY फ़िल्म पहचान से स्क्रीनशॉट जाँचा जा रहा है…','Verified movie:':'पहचानी गई फ़िल्म:','Possible match:':'संभावित मिलान:','Attached image':'संलग्न छवि','Attach image':'छवि जोड़ें','AI Chat':'AI चैट','Describe a movie, scene or mood…':'किसी फ़िल्म, दृश्य या मनोदशा का वर्णन करें…','Message MUVY AI':'MUVY AI को संदेश भेजें','Send message':'संदेश भेजें'},
+  ja: {'Start a conversation':'会話を始める','Ask about a movie or attach a screenshot.':'映画について質問するか、スクリーンショットを添付してください。','Screenshot recognition works when available; text chat isn’t connected yet.':'スクリーンショット認識は設定後に利用できます。テキストチャットはまだ接続されていません。','Image preview':'画像プレビュー','Remove attachment':'添付ファイルを削除','Choose a JPG, PNG, or WebP image.':'JPG、PNG、WebP画像を選択してください。','Images must be 10 MB or smaller.':'画像は10 MB以下にしてください。','This image could not be previewed.':'この画像をプレビューできませんでした。','Movie recognition isn’t configured here. The image wasn’t sent.':'ここでは映画認識が設定されていません。画像は送信されませんでした。','I couldn’t confidently identify a movie in this image.':'この画像から映画を特定できませんでした。','I couldn’t process this image. Please try again later.':'画像を処理できませんでした。後でもう一度お試しください。','Text chat isn’t connected yet. Your message wasn’t sent for AI processing.':'テキストチャットはまだ接続されていません。メッセージはAI処理に送信されませんでした。','Checking screenshot with MUVY movie recognition…':'MUVYの映画認識でスクリーンショットを確認しています…','Verified movie:':'特定した映画：','Possible match:':'候補の映画：','Attached image':'添付画像','Attach image':'画像を添付','AI Chat':'AIチャット','Describe a movie, scene or mood…':'映画、シーン、または気分を説明してください…','Message MUVY AI':'MUVY AIにメッセージを送信','Send message':'メッセージを送信'},
+  ko: {'Start a conversation':'대화 시작','Ask about a movie or attach a screenshot.':'영화에 대해 질문하거나 스크린샷을 첨부하세요.','Screenshot recognition works when available; text chat isn’t connected yet.':'스크린샷 인식은 설정 후 사용할 수 있으며, 텍스트 채팅은 아직 연결되지 않았습니다.','Image preview':'이미지 미리보기','Remove attachment':'첨부 파일 삭제','Choose a JPG, PNG, or WebP image.':'JPG, PNG 또는 WebP 이미지를 선택하세요.','Images must be 10 MB or smaller.':'이미지 크기는 10MB 이하여야 합니다.','This image could not be previewed.':'이미지를 미리 볼 수 없습니다.','Movie recognition isn’t configured here. The image wasn’t sent.':'이곳에는 영화 인식이 설정되지 않았습니다. 이미지가 전송되지 않았습니다.','I couldn’t confidently identify a movie in this image.':'이 이미지에서 영화를 확실히 식별하지 못했습니다.','I couldn’t process this image. Please try again later.':'이미지를 처리하지 못했습니다. 나중에 다시 시도하세요.','Text chat isn’t connected yet. Your message wasn’t sent for AI processing.':'텍스트 채팅은 아직 연결되지 않았습니다. 메시지가 AI 처리에 전송되지 않았습니다.','Checking screenshot with MUVY movie recognition…':'MUVY 영화 인식으로 스크린샷을 확인하는 중…','Verified movie:':'확인된 영화:','Possible match:':'일치 가능성이 있는 영화:','Attached image':'첨부된 이미지','Attach image':'이미지 첨부','AI Chat':'AI 채팅','Describe a movie, scene or mood…':'영화, 장면 또는 분위기를 설명해 주세요…','Message MUVY AI':'MUVY AI에 메시지 보내기','Send message':'메시지 보내기'},
+  it: {'Start a conversation':'Inizia una conversazione','Ask about a movie or attach a screenshot.':'Chiedi di un film o allega uno screenshot.','Screenshot recognition works when available; text chat isn’t connected yet.':'Il riconoscimento degli screenshot sarà disponibile dopo la configurazione; la chat testuale non è ancora collegata.','Image preview':'Anteprima immagine','Remove attachment':'Rimuovi allegato','Choose a JPG, PNG, or WebP image.':'Scegli un’immagine JPG, PNG o WebP.','Images must be 10 MB or smaller.':'Le immagini devono essere di 10 MB o meno.','This image could not be previewed.':'Impossibile visualizzare l’anteprima di questa immagine.','Movie recognition isn’t configured here. The image wasn’t sent.':'Il riconoscimento dei film non è configurato qui. L’immagine non è stata inviata.','I couldn’t confidently identify a movie in this image.':'Non è stato possibile identificare con certezza un film in questa immagine.','I couldn’t process this image. Please try again later.':'Impossibile elaborare questa immagine. Riprova più tardi.','Text chat isn’t connected yet. Your message wasn’t sent for AI processing.':'La chat testuale non è ancora collegata. Il messaggio non è stato inviato all’IA.','Checking screenshot with MUVY movie recognition…':'Controllo dello screenshot con il riconoscimento film di MUVY…','Verified movie:':'Film identificato:','Possible match:':'Possibile corrispondenza:','Attached image':'Immagine allegata','Attach image':'Allega immagine','AI Chat':'Chat IA','Describe a movie, scene or mood…':'Descrivi un film, una scena o un’atmosfera…','Message MUVY AI':'Invia un messaggio a MUVY AI','Send message':'Invia messaggio'},
+  sw: {'Start a conversation':'Anza mazungumzo','Ask about a movie or attach a screenshot.':'Uliza kuhusu filamu au ambatisha picha ya skrini.','Screenshot recognition works when available; text chat isn’t connected yet.':'Utambuzi wa picha za skrini utafanya kazi ukisanidiwa; gumzo la maandishi halijaunganishwa bado.','Image preview':'Onyesho la awali la picha','Remove attachment':'Ondoa kiambatisho','Choose a JPG, PNG, or WebP image.':'Chagua picha ya JPG, PNG au WebP.','Images must be 10 MB or smaller.':'Picha lazima ziwe na ukubwa wa MB 10 au chini.','This image could not be previewed.':'Picha hii haikuweza kuonyeshwa awali.','Movie recognition isn’t configured here. The image wasn’t sent.':'Utambuzi wa filamu haujasanidiwa hapa. Picha haikutumwa.','I couldn’t confidently identify a movie in this image.':'Sikuweza kutambua filamu kwa uhakika kwenye picha hii.','I couldn’t process this image. Please try again later.':'Sikuweza kuchakata picha hii. Tafadhali jaribu tena baadaye.','Text chat isn’t connected yet. Your message wasn’t sent for AI processing.':'Gumzo la maandishi halijaunganishwa bado. Ujumbe wako haukutumwa kwa uchakataji wa AI.','Checking screenshot with MUVY movie recognition…':'Inakagua picha ya skrini kwa utambuzi wa filamu wa MUVY…','Verified movie:':'Filamu iliyotambuliwa:','Possible match:':'Huenda inalingana na:','Attached image':'Picha iliyoambatishwa','Attach image':'Ambatisha picha','AI Chat':'Gumzo la AI','Describe a movie, scene or mood…':'Eleza filamu, tukio au hali ya hisia…','Message MUVY AI':'Tuma ujumbe kwa MUVY AI','Send message':'Tuma ujumbe'},
+};
+
+const localizedChatStrings = Object.fromEntries(Object.entries(localizedChatValues).map(([language, values]) => [
+  language,
+  {
+    exact: values,
+    normalized: Object.fromEntries(Object.entries(values).map(([key, value]) => [normalizeTranslationKey(key), value])),
+  },
+]));
+
+const localizedLabelAliases = {
+  'View all': 'See all',
+  'Recommended For You': 'Recommended for you',
+  'Trending This Week': 'Trending this week',
+  'Trending': 'Trending this week',
+  'Bookmarks': 'Watchlist',
+  'Your personal collection': 'Your library',
+  'Upgrade Plan': 'Go Premium',
+  'Share with Friends': 'Share',
+  'Contact Us': 'Help & Support',
+  'Privacy Policy': 'Privacy',
+  'Open menu': 'Open app menu',
+  'Close menu': 'Close app menu',
+  'My Profile': 'Profile',
+  'Your profile': 'Open profile',
+  'MUVY AI conversation': 'Message MUVY AI',
+  'Chat with MUVY AI': 'Message MUVY AI',
+  'Preferences': 'My Preferences',
+  'App': 'App Settings',
+  'Save': 'Save to Watchlist',
+  'Bookmark movie': 'Save to Watchlist',
+  'Share movie': 'Share',
+  'Menu options': 'Menu',
+};
+
+const localizedDynamicUiKeys = [
+  'Discover & Recognize', 'Movie Profile', 'Your collection starts here',
+  'Bookmark movies anywhere in MUVY and they will appear here.', 'Browse movies',
+  'Bookmarked movie', 'Remove', 'No titles match that search yet.',
+  'Drag to explore · Use ← → keys', 'Open menu', 'Close menu',
+];
+
+const localizedDynamicUiValues = {
+  es: ['Descubrir y reconocer','Perfil de película','Tu colección empieza aquí','Guarda películas en MUVY y aparecerán aquí.','Explorar películas','Película guardada','Quitar','Aún no hay títulos que coincidan con tu búsqueda.','Desliza para explorar · Usa las teclas ← →','Abrir menú','Cerrar menú'],
+  fr: ['Découvrir et reconnaître','Profil du film','Votre collection commence ici','Enregistrez des films dans MUVY pour les retrouver ici.','Explorer les films','Film enregistré','Supprimer','Aucun titre ne correspond encore à cette recherche.','Faites défiler pour explorer · Utilisez les touches ← →','Ouvrir le menu','Fermer le menu'],
+  de: ['Entdecken und erkennen','Filmprofil','Deine Sammlung beginnt hier','Speichere Filme in MUVY, damit sie hier erscheinen.','Filme entdecken','Gespeicherter Film','Entfernen','Keine passenden Titel gefunden.','Zum Entdecken ziehen · Tasten ← → verwenden','Menü öffnen','Menü schließen'],
+  pt: ['Descobrir e reconhecer','Perfil do filme','Sua coleção começa aqui','Salve filmes no MUVY para encontrá-los aqui.','Explorar filmes','Filme salvo','Remover','Nenhum título corresponde à busca ainda.','Arraste para explorar · Use as teclas ← →','Abrir menu','Fechar menu'],
+  ar: ['اكتشف وتعرّف','ملف الفيلم','تبدأ مجموعتك هنا','احفظ الأفلام في MUVY لتظهر هنا.','استكشف الأفلام','فيلم محفوظ','إزالة','لا توجد عناوين تطابق هذا البحث بعد.','اسحب للاستكشاف · استخدم مفتاحي ← →','فتح القائمة','إغلاق القائمة'],
+  'zh-Hans': ['发现与识别','电影资料','从这里开始收藏','在 MUVY 收藏电影，它们就会显示在这里。','浏览电影','已收藏的电影','移除','暂时没有符合搜索条件的作品。','拖动以浏览 · 使用 ← → 键','打开菜单','关闭菜单'],
+  hi: ['खोजें और पहचानें','फ़िल्म प्रोफ़ाइल','आपकी सूची यहाँ से शुरू होती है','MUVY में फ़िल्में सहेजें, वे यहाँ दिखाई देंगी।','फ़िल्में देखें','सहेजी गई फ़िल्म','हटाएँ','आपकी खोज से अभी कोई शीर्षक मेल नहीं खाता।','खोजने के लिए खींचें · ← → कुंजियों का उपयोग करें','मेनू खोलें','मेनू बंद करें'],
+  ja: ['見つける・認識する','映画プロフィール','ここからコレクションが始まります','MUVYで映画を保存すると、ここに表示されます。','映画を見る','保存した映画','削除','検索に一致する作品はまだありません。','ドラッグして探索 · ← → キーを使用','メニューを開く','メニューを閉じる'],
+  ko: ['탐색 및 인식','영화 프로필','여기서 컬렉션을 시작하세요','MUVY에서 영화를 저장하면 여기에 표시됩니다.','영화 둘러보기','저장한 영화','삭제','검색과 일치하는 콘텐츠가 아직 없습니다.','드래그하여 둘러보기 · ← → 키 사용','메뉴 열기','메뉴 닫기'],
+  it: ['Scopri e riconosci','Profilo film','La tua raccolta inizia qui','Salva i film su MUVY e li troverai qui.','Esplora i film','Film salvato','Rimuovi','Nessun titolo corrisponde ancora alla ricerca.','Trascina per esplorare · Usa i tasti ← →','Apri menu','Chiudi menu'],
+  sw: ['Gundua na tambua','Wasifu wa filamu','Mkusanyiko wako unaanzia hapa','Hifadhi filamu kwenye MUVY ili zionekane hapa.','Vinjari filamu','Filamu iliyohifadhiwa','Ondoa','Hakuna majina yanayolingana na utafutaji huu bado.','Buruta ili kuchunguza · Tumia vitufe ← →','Fungua menyu','Funga menyu'],
+};
+
+const localizedDynamicUiStrings = Object.fromEntries(Object.entries(localizedDynamicUiValues).map(([language, values]) => {
+  if (values.length !== localizedDynamicUiKeys.length) {
+    throw new Error(`Invalid dynamic UI translation count for ${language}: ${values.length}`);
+  }
+  return [language, Object.fromEntries(localizedDynamicUiKeys.map((key, index) => [key, values[index]]))];
+}));
+
+const localizedPlatformUiKeys = [
+  'MUVY Member', 'Sign in to personalise your experience', 'Profile Details',
+  'Contact Details', 'Email Address', 'Manage your Email Address', 'Phone',
+  'Manage your phone number', 'Name', 'Username', 'Update your Username',
+  'Help MUVY understand your taste', 'Your bookmarked discoveries',
+  'View your notifications', 'Appearance, data and privacy', 'YOUR UPDATES',
+  'Updates from your MUVY experience, all in one place.', 'No notifications yet',
+  'Your notifications will appear here.', 'RECOMMENDED', 'PICKED AROUND YOUR TASTE',
+  'Explore the featured titles selected for your next movie night.',
+  "WHAT'S CATCHING ATTENTION", 'Browse the titles making waves with MUVY viewers.',
+  'Recognise movies from clips and sounds, and discover what to watch through recommendations and AI conversation.',
+  'App-store rating links are not configured in this preview yet.',
+  'Support contact details are not configured in this preview yet.',
+  'A published privacy policy is not available in this preview.',
+  'Published terms and conditions are not available in this preview.',
+  'MUVY promotional features', 'AI recommended movies', 'Trending movies', 'Movie', 'Save', 'Poster',
+];
+
+const localizedPlatformUiValues = {
+  es: ['Miembro de MUVY','Inicia sesión para personalizar tu experiencia','Detalles del perfil','Datos de contacto','Dirección de correo electrónico','Administra tu dirección de correo electrónico','Teléfono','Administra tu número de teléfono','Nombre','Nombre de usuario','Actualiza tu nombre de usuario','Ayuda a MUVY a conocer tus gustos','Tus descubrimientos guardados','Ver tus notificaciones','Apariencia, datos y privacidad','TUS NOVEDADES','Novedades de tu experiencia con MUVY, todo en un mismo lugar.','Aún no hay notificaciones','Tus notificaciones aparecerán aquí.','RECOMENDACIONES','SELECCIONADAS PARA TUS GUSTOS','Explora títulos destacados para tu próxima noche de cine.','LO MÁS COMENTADO','Explora los títulos que están causando sensación entre los usuarios de MUVY.','Reconoce películas por sus clips y sonidos, y descubre qué ver mediante recomendaciones y conversaciones con IA.','Los enlaces para valorar la app aún no están configurados en esta vista previa.','Los datos de contacto de soporte aún no están configurados en esta vista previa.','No hay una política de privacidad publicada en esta vista previa.','No hay términos y condiciones publicados en esta vista previa.','Funciones promocionales de MUVY','Películas recomendadas por IA','Películas en tendencia','Película','Guardar','Póster'],
+  fr: ['Membre MUVY','Connectez-vous pour personnaliser votre expérience','Détails du profil','Coordonnées','Adresse e-mail','Gérer votre adresse e-mail','Téléphone','Gérer votre numéro de téléphone','Nom','Nom d’utilisateur','Mettre à jour votre nom d’utilisateur','Aidez MUVY à comprendre vos goûts','Vos découvertes enregistrées','Voir vos notifications','Apparence, données et confidentialité','VOS ACTUALITÉS','Toutes les actualités de votre expérience MUVY, au même endroit.','Aucune notification pour le moment','Vos notifications apparaîtront ici.','RECOMMANDATIONS','CHOISIES SELON VOS GOÛTS','Explorez les titres sélectionnés pour votre prochaine soirée cinéma.','À L’AFFICHE','Découvrez les titres qui font parler d’eux auprès des utilisateurs MUVY.','Identifiez des films à partir de clips et de sons, puis trouvez quoi regarder grâce aux recommandations et au chat IA.','Les liens pour évaluer l’application ne sont pas encore configurés dans cet aperçu.','Les coordonnées de l’assistance ne sont pas encore configurées dans cet aperçu.','Aucune politique de confidentialité publiée dans cet aperçu.','Aucune condition générale publiée dans cet aperçu.','Fonctionnalités promotionnelles MUVY','Films recommandés par l’IA','Films tendance','Film','Enregistrer','Affiche'],
+  de: ['MUVY-Mitglied','Melde dich an, um dein Erlebnis zu personalisieren','Profildetails','Kontaktdaten','E-Mail-Adresse','E-Mail-Adresse verwalten','Telefon','Telefonnummer verwalten','Name','Benutzername','Benutzernamen aktualisieren','Hilf MUVY, deinen Geschmack zu verstehen','Deine gespeicherten Entdeckungen','Benachrichtigungen ansehen','Darstellung, Daten und Datenschutz','DEINE AKTUELLES','Alle Neuigkeiten zu deinem MUVY-Erlebnis an einem Ort.','Noch keine Benachrichtigungen','Deine Benachrichtigungen erscheinen hier.','EMPFEHLUNGEN','PASSEND ZU DEINEM GESCHMACK','Entdecke ausgewählte Titel für deinen nächsten Filmabend.','IM GESPRÄCH','Entdecke Titel, die bei MUVY-Nutzern gerade beliebt sind.','Erkenne Filme anhand von Clips und Ton und finde mit Empfehlungen und KI-Chat den nächsten Film.','Bewertungslinks für die App sind in dieser Vorschau noch nicht eingerichtet.','Kontaktdaten für den Support sind in dieser Vorschau noch nicht eingerichtet.','In dieser Vorschau ist keine Datenschutzerklärung veröffentlicht.','In dieser Vorschau sind keine Nutzungsbedingungen veröffentlicht.','MUVY-Werbefunktionen','KI-Filmempfehlungen','Aktuelle Filme','Film','Speichern','Poster'],
+  pt: ['Membro MUVY','Entre para personalizar sua experiência','Detalhes do perfil','Dados de contato','Endereço de e-mail','Gerencie seu endereço de e-mail','Telefone','Gerencie seu número de telefone','Nome','Nome de usuário','Atualize seu nome de usuário','Ajude o MUVY a entender seus gostos','Suas descobertas salvas','Ver suas notificações','Aparência, dados e privacidade','SUAS NOVIDADES','Atualizações da sua experiência no MUVY em um só lugar.','Nenhuma notificação ainda','Suas notificações aparecerão aqui.','RECOMENDAÇÕES','ESCOLHIDAS PARA O SEU GOSTO','Explore títulos selecionados para sua próxima noite de cinema.','EM DESTAQUE','Veja os títulos que estão chamando a atenção dos usuários do MUVY.','Identifique filmes por clipes e sons e descubra o que assistir com recomendações e conversa com IA.','Os links para avaliar o app ainda não estão configurados nesta prévia.','Os dados de contato do suporte ainda não estão configurados nesta prévia.','Uma política de privacidade publicada não está disponível nesta prévia.','Termos e condições publicados não estão disponíveis nesta prévia.','Recursos promocionais do MUVY','Filmes recomendados por IA','Filmes em alta','Filme','Salvar','Pôster'],
+  ar: ['عضو MUVY','سجّل الدخول لتخصيص تجربتك','تفاصيل الملف الشخصي','معلومات الاتصال','البريد الإلكتروني','إدارة عنوان بريدك الإلكتروني','الهاتف','إدارة رقم هاتفك','الاسم','اسم المستخدم','تحديث اسم المستخدم','ساعد MUVY على فهم ذوقك','اكتشافاتك المحفوظة','عرض إشعاراتك','المظهر والبيانات والخصوصية','آخر تحديثاتك','تحديثات تجربتك مع MUVY في مكان واحد.','لا توجد إشعارات بعد','ستظهر إشعاراتك هنا.','توصيات','مختارة حسب ذوقك','استكشف العناوين المختارة لليلتك السينمائية القادمة.','الأكثر رواجًا','تعرّف على العناوين التي تحظى باهتمام مستخدمي MUVY.','تعرّف على الأفلام من المقاطع والأصوات واكتشف ما تشاهده عبر التوصيات ومحادثة الذكاء الاصطناعي.','روابط تقييم التطبيق غير مُعدّة في هذه المعاينة بعد.','بيانات الاتصال بالدعم غير مُعدّة في هذه المعاينة بعد.','لا تتوفر سياسة خصوصية منشورة في هذه المعاينة.','لا تتوفر شروط وأحكام منشورة في هذه المعاينة.','ميزات MUVY الترويجية','أفلام مقترحة بالذكاء الاصطناعي','أفلام رائجة','فيلم','حفظ','ملصق'],
+  'zh-Hans': ['MUVY 会员','登录以个性化你的体验','个人资料详情','联系信息','电子邮箱','管理电子邮箱地址','电话','管理电话号码','姓名','用户名','更新用户名','帮助 MUVY 了解你的喜好','你收藏的影片','查看通知','外观、数据和隐私','你的动态','MUVY 使用动态，一处查看。','暂无通知','通知会显示在这里。','为你推荐','根据你的喜好挑选','探索为你的下一场电影之夜精选的影片。','热门关注','看看 MUVY 用户正在关注哪些作品。','通过片段和声音识别电影，并通过推荐和 AI 对话发现要看的内容。','此预览尚未配置应用评分链接。','此预览尚未配置客服联系方式。','此预览暂未发布隐私政策。','此预览暂未发布条款与条件。','MUVY 宣传功能','AI 推荐电影','热门电影','电影','保存','海报'],
+  hi: ['MUVY सदस्य','अपना अनुभव वैयक्तिक बनाने के लिए लॉग इन करें','प्रोफ़ाइल विवरण','संपर्क विवरण','ईमेल पता','अपना ईमेल पता प्रबंधित करें','फ़ोन','अपना फ़ोन नंबर प्रबंधित करें','नाम','उपयोगकर्ता नाम','अपना उपयोगकर्ता नाम अपडेट करें','MUVY को अपनी पसंद समझने में मदद करें','आपकी सहेजी गई खोजें','अपनी सूचनाएँ देखें','दिखावट, डेटा और गोपनीयता','आपके अपडेट','आपके MUVY अनुभव के अपडेट एक ही जगह।','अभी कोई सूचना नहीं','आपकी सूचनाएँ यहाँ दिखाई देंगी।','सुझाव','आपकी पसंद के अनुसार चुना गया','अपनी अगली फ़िल्म रात के लिए चुने गए शीर्षक देखें।','चर्चा में','वे शीर्षक देखें जो MUVY दर्शकों का ध्यान खींच रहे हैं।','क्लिप और आवाज़ से फ़िल्में पहचानें और सुझावों व AI बातचीत से देखने के लिए फ़िल्म खोजें।','इस पूर्वावलोकन में ऐप रेटिंग लिंक अभी सेट नहीं हैं।','इस पूर्वावलोकन में सहायता संपर्क विवरण अभी सेट नहीं हैं।','इस पूर्वावलोकन में प्रकाशित गोपनीयता नीति उपलब्ध नहीं है।','इस पूर्वावलोकन में प्रकाशित नियम और शर्तें उपलब्ध नहीं हैं।','MUVY प्रचार सुविधाएँ','AI द्वारा सुझाई गई फ़िल्में','लोकप्रिय फ़िल्में','फ़िल्म','सहेजें','पोस्टर'],
+  ja: ['MUVYメンバー','ログインして好みに合わせましょう','プロフィール詳細','連絡先','メールアドレス','メールアドレスを管理','電話番号','電話番号を管理','名前','ユーザー名','ユーザー名を更新','MUVYがあなたの好みを理解できるようにしましょう','保存した作品','通知を見る','外観、データ、プライバシー','最新情報','MUVYの利用に関する更新をまとめて確認できます。','通知はありません','通知がここに表示されます。','おすすめ','好みに合わせて選出','次の映画鑑賞にぴったりの作品を見つけましょう。','話題の作品','MUVYユーザーの注目を集めている作品をチェック。','クリップや音声から映画を認識し、おすすめやAIチャットで次に観る作品を見つけます。','このプレビューではアプリ評価リンクが未設定です。','このプレビューではサポート連絡先が未設定です。','このプレビューには公開済みのプライバシーポリシーがありません。','このプレビューには公開済みの利用規約がありません。','MUVYのプロモーション機能','AIおすすめ映画','人気の映画','映画','保存','ポスター'],
+  ko: ['MUVY 회원','로그인하여 취향에 맞게 설정하세요','프로필 세부 정보','연락처 정보','이메일 주소','이메일 주소 관리','전화','전화번호 관리','이름','사용자 이름','사용자 이름 업데이트','MUVY가 취향을 파악하도록 도와주세요','저장한 콘텐츠','알림 보기','화면 모양, 데이터 및 개인정보','새 소식','MUVY 이용 소식을 한곳에서 확인하세요.','아직 알림이 없습니다','알림이 여기에 표시됩니다.','추천','취향에 맞춰 선정','다음 영화의 밤을 위해 선정된 작품을 둘러보세요.','화제의 작품','MUVY 시청자들의 관심을 끄는 작품을 확인하세요.','클립과 소리로 영화를 찾고 추천과 AI 대화로 볼 작품을 발견하세요.','이 미리보기에는 앱 평가 링크가 아직 설정되지 않았습니다.','이 미리보기에는 고객 지원 연락처가 아직 설정되지 않았습니다.','이 미리보기에는 게시된 개인정보 처리방침이 없습니다.','이 미리보기에는 게시된 이용 약관이 없습니다.','MUVY 프로모션 기능','AI 추천 영화','인기 영화','영화','저장','포스터'],
+  it: ['Membro MUVY','Accedi per personalizzare la tua esperienza','Dettagli del profilo','Recapiti','Indirizzo e-mail','Gestisci il tuo indirizzo e-mail','Telefono','Gestisci il tuo numero di telefono','Nome','Nome utente','Aggiorna il nome utente','Aiuta MUVY a capire i tuoi gusti','Le tue scoperte salvate','Visualizza le notifiche','Aspetto, dati e privacy','AGGIORNAMENTI','Tutti gli aggiornamenti della tua esperienza MUVY in un unico posto.','Nessuna notifica per ora','Le notifiche appariranno qui.','CONSIGLIATI','SCELTI PER I TUOI GUSTI','Scopri i titoli selezionati per la tua prossima serata cinema.','SULLA BOCCA DI TUTTI','Scopri i titoli che stanno attirando l’attenzione degli utenti MUVY.','Identifica i film da clip e audio e scopri cosa guardare con consigli e chat IA.','I link per valutare l’app non sono ancora configurati in questa anteprima.','I contatti dell’assistenza non sono ancora configurati in questa anteprima.','In questa anteprima non è disponibile un’informativa sulla privacy pubblicata.','In questa anteprima non sono disponibili termini e condizioni pubblicati.','Funzionalità promozionali MUVY','Film consigliati dall’IA','Film di tendenza','Film','Salva','Locandina'],
+  sw: ['Mwanachama wa MUVY','Ingia ili kubinafsisha matumizi yako','Maelezo ya wasifu','Maelezo ya mawasiliano','Anwani ya barua pepe','Dhibiti anwani yako ya barua pepe','Simu','Dhibiti nambari yako ya simu','Jina','Jina la mtumiaji','Sasisha jina lako la mtumiaji','Saidia MUVY kuelewa mapendeleo yako','Ugunduzi uliohifadhiwa','Tazama arifa zako','Mwonekano, data na faragha','TAARIFA ZAKO','Taarifa za matumizi yako ya MUVY, zote mahali pamoja.','Hakuna arifa bado','Arifa zako zitaonekana hapa.','MAPENDEKEZO','YALIYOCHAGULIWA KULINGANA NA LADHA YAKO','Gundua filamu zilizochaguliwa kwa usiku wako ujao wa filamu.','YANAYOZUNGUMZIWA','Tazama filamu zinazovutia watumiaji wa MUVY.','Tambua filamu kwa klipu na sauti, kisha pata cha kutazama kupitia mapendekezo na gumzo la AI.','Viungo vya kukadiria programu havijawekwa kwenye onyesho hili la awali.','Maelezo ya mawasiliano ya usaidizi hayajawekwa kwenye onyesho hili la awali.','Sera ya faragha iliyochapishwa haipatikani kwenye onyesho hili la awali.','Sheria na masharti yaliyochapishwa hayapatikani kwenye onyesho hili la awali.','Vipengele vya matangazo vya MUVY','Filamu zilizopendekezwa na AI','Filamu maarufu','Filamu','Hifadhi','Bango la filamu'],
+};
+
+const localizedPlatformUiStrings = Object.fromEntries(Object.entries(localizedPlatformUiValues).map(([language, values]) => {
+  if (values.length !== localizedPlatformUiKeys.length) {
+    throw new Error(`Invalid platform UI translation count for ${language}: ${values.length}`);
+  }
+  return [language, Object.fromEntries(localizedPlatformUiKeys.map((key, index) => [key, values[index]]))];
+}));
+
+const localizedHeroAltKeys = [
+  'MUVY AI conversational movie discovery and recommendations',
+  'MUVY audio recognition identifies movies through surrounding audio',
+];
+
+const localizedHeroAltValues = {
+  es: ['MUVY AI para descubrir películas y recibir recomendaciones conversando','MUVY identifica películas mediante el audio que te rodea'],
+  fr: ['MUVY AI pour découvrir des films et obtenir des recommandations par la conversation','MUVY identifie les films grâce aux sons qui vous entourent'],
+  de: ['MUVY AI für Filmideen und Empfehlungen im Gespräch','MUVY erkennt Filme anhand der Umgebungsgeräusche'],
+  pt: ['MUVY AI para descobrir filmes e receber recomendações em uma conversa','O MUVY identifica filmes pelos sons ao seu redor'],
+  ar: ['MUVY AI لاكتشاف الأفلام والحصول على توصيات عبر المحادثة','يتعرّف MUVY على الأفلام من الأصوات المحيطة'],
+  'zh-Hans': ['通过 MUVY AI 对话发现电影并获取推荐','MUVY 通过周围的声音识别电影'],
+  hi: ['बातचीत के ज़रिए फ़िल्में खोजने और सुझाव पाने के लिए MUVY AI','MUVY आसपास की आवाज़ से फ़िल्मों की पहचान करता है'],
+  ja: ['会話で映画を見つけておすすめを受け取れるMUVY AI','MUVYが周囲の音から映画を認識します'],
+  ko: ['대화로 영화를 찾고 추천을 받는 MUVY AI','MUVY가 주변 소리로 영화를 인식합니다'],
+  it: ['MUVY AI per scoprire film e ricevere consigli conversando','MUVY identifica i film attraverso i suoni circostanti'],
+  sw: ['MUVY AI ya kugundua filamu na kupata mapendekezo kwa mazungumzo','MUVY hutambua filamu kupitia sauti zinazokuzunguka'],
+};
+
+const localizedHeroAltStrings = Object.fromEntries(Object.entries(localizedHeroAltValues).map(([language, values]) => {
+  if (values.length !== localizedHeroAltKeys.length) {
+    throw new Error(`Invalid hero alt translation count for ${language}: ${values.length}`);
+  }
+  return [language, Object.fromEntries(localizedHeroAltKeys.map((key, index) => [key, values[index]]))];
+}));
+
 const localizedAdditionalLabels = {
   es: {'Back to Profile':'Volver al perfil','MUVY activity summary':'Resumen de actividad de MUVY','MUVY home':'Inicio de MUVY','MUVY is loading':'MUVY se está cargando','Search titles':'Buscar títulos','Search movies, actors, genres...':'Buscar películas, actores y géneros...','PROFILE':'PERFIL'},
   fr: {'Back to Profile':'Retour au profil','MUVY activity summary':'Résumé de l’activité MUVY','MUVY home':'Accueil MUVY','MUVY is loading':'MUVY se charge','Search titles':'Rechercher des titres','Search movies, actors, genres...':'Rechercher des films, acteurs et genres…','PROFILE':'PROFIL'},
@@ -303,6 +476,37 @@ const localeMessages = Object.fromEntries(Object.entries(localizedValues).map(([
   return [language, Object.fromEntries(localizedKeys.map((key, index) => [key, values[index]]))];
 }));
 
+const localizedDictionaries = Object.fromEntries(Object.keys(languageCatalog).map((language) => {
+  const dictionaries = [
+    localeMessages[language],
+    localizedExtras[language],
+    localizedLateExtras[language],
+    localizedThemeLabels[language],
+    localizedAccessibility[language],
+    localizedPageTitles[language],
+    localizedAdditionalLabels[language],
+    localizedShortPhrases[language],
+    runtimeMessages[language],
+    localizedUiStrings[language],
+    localizedDynamicUiStrings[language],
+    localizedPlatformUiStrings[language],
+    localizedHeroAltStrings[language],
+  ].filter(Boolean);
+  const exact = Object.create(null);
+  const normalized = Object.create(null);
+
+  for (let index = dictionaries.length - 1; index >= 0; index -= 1) {
+    Object.assign(exact, dictionaries[index]);
+    Object.entries(dictionaries[index]).forEach(([key, value]) => {
+      normalized[normalizeTranslationKey(key)] = value;
+    });
+  }
+  return [language, { exact, normalized }];
+}));
+
+const normalizedLabelAliases = Object.fromEntries(Object.entries(localizedLabelAliases)
+  .map(([source, target]) => [normalizeTranslationKey(source), target]));
+
 function getStoredLanguage() {
   try {
     const saved = localStorage.getItem('muvy-language');
@@ -314,11 +518,72 @@ function getStoredLanguage() {
 
 let currentLanguage = getStoredLanguage();
 
+const localizedGreetingParts = {
+  es: { morning: 'Buenos días', afternoon: 'Buenas tardes', evening: 'Buenas noches' },
+  fr: { morning: 'Bonjour', afternoon: 'Bon après-midi', evening: 'Bonsoir' },
+  de: { morning: 'Guten Morgen', afternoon: 'Guten Tag', evening: 'Guten Abend' },
+  pt: { morning: 'Bom dia', afternoon: 'Boa tarde', evening: 'Boa noite' },
+  ar: { morning: 'صباح الخير', afternoon: 'مساء الخير', evening: 'مساء الخير' },
+  'zh-Hans': { morning: '早上好', afternoon: '下午好', evening: '晚上好' },
+  hi: { morning: 'सुप्रभात', afternoon: 'नमस्कार', evening: 'शुभ संध्या' },
+  ja: { morning: 'おはようございます', afternoon: 'こんにちは', evening: 'こんばんは' },
+  ko: { morning: '좋은 아침', afternoon: '안녕하세요', evening: '좋은 저녁' },
+  it: { morning: 'Buongiorno', afternoon: 'Buon pomeriggio', evening: 'Buonasera' },
+  sw: { morning: 'Habari za asubuhi', afternoon: 'Habari za mchana', evening: 'Habari za jioni' },
+};
+
+const localizedSavePrefixes = {
+  es: 'Guardar',
+  fr: 'Enregistrer',
+  de: 'Speichern',
+  pt: 'Salvar',
+  ar: 'حفظ',
+  'zh-Hans': '保存',
+  hi: 'सहेजें',
+  ja: '保存',
+  ko: '저장',
+  it: 'Salva',
+  sw: 'Hifadhi',
+};
+
+function normalizeTranslationKey(value) {
+  return value.replace(/[’‘]/g, "'").replace(/[.!?…]+$/, '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('en-US');
+}
+
 function translateText(source) {
-  const normalizedSource = source.replace(/[.!?]+$/, '');
-  const direct = localeMessages[currentLanguage]?.[source] ?? localizedExtras[currentLanguage]?.[source] ?? localizedLateExtras[currentLanguage]?.[source] ?? localizedThemeLabels[currentLanguage]?.[source] ?? localizedAccessibility[currentLanguage]?.[source] ?? localizedPageTitles[currentLanguage]?.[source] ?? localizedAdditionalLabels[currentLanguage]?.[source] ?? localizedShortPhrases[currentLanguage]?.[source] ?? runtimeMessages[currentLanguage]?.[source]
-    ?? localeMessages[currentLanguage]?.[normalizedSource] ?? localizedExtras[currentLanguage]?.[normalizedSource] ?? localizedLateExtras[currentLanguage]?.[normalizedSource] ?? localizedThemeLabels[currentLanguage]?.[normalizedSource] ?? localizedAccessibility[currentLanguage]?.[normalizedSource] ?? localizedPageTitles[currentLanguage]?.[normalizedSource] ?? localizedAdditionalLabels[currentLanguage]?.[normalizedSource] ?? localizedShortPhrases[currentLanguage]?.[normalizedSource] ?? runtimeMessages[currentLanguage]?.[normalizedSource];
-  if (direct) return direct;
+  const dictionary = localizedDictionaries[currentLanguage];
+  const normalizedSource = normalizeTranslationKey(source);
+  const direct = dictionary?.exact[source] ?? dictionary?.normalized[normalizedSource];
+  if (direct !== undefined) return direct;
+
+  const chatDictionary = localizedChatStrings[currentLanguage];
+  const chatTranslation = chatDictionary?.exact[source] ?? chatDictionary?.normalized[normalizedSource];
+  if (chatTranslation !== undefined) return chatTranslation;
+
+  const alias = normalizedLabelAliases[normalizedSource];
+  if (alias) {
+    const aliasedTranslation = dictionary?.exact[alias] ?? dictionary?.normalized[normalizeTranslationKey(alias)];
+    if (aliasedTranslation !== undefined) return aliasedTranslation;
+  }
+
+  const pageTitle = source.match(/^(.+?)\s*\|\s*MUVY$/i);
+  if (pageTitle) {
+    const translatedTitle = translateText(pageTitle[1]);
+    if (translatedTitle !== pageTitle[1]) return `${translatedTitle} | MUVY`;
+  }
+
+  const saveMovie = source.match(/^Save (.+)$/);
+  const savePrefix = saveMovie && localizedSavePrefixes[currentLanguage];
+  if (savePrefix) return `${savePrefix} ${saveMovie[1]}`;
+
+  const posterAlt = source.match(/^(.+?) poster$/i);
+  const posterLabel = posterAlt && (dictionary?.exact.Poster ?? dictionary?.normalized.poster);
+  if (posterAlt && posterLabel) return `${posterAlt[1]} ${posterLabel}`;
+
+  const greeting = source.match(/^Good (morning|afternoon|evening), (.+)!$/);
+  const greetingPrefix = greeting && localizedGreetingParts[currentLanguage]?.[greeting[1]];
+  if (greetingPrefix) return `${greetingPrefix}, ${greeting[2]}!`;
+
   for (const [pattern, render] of dynamicMessageRules[currentLanguage] || []) {
     const match = source.match(pattern);
     if (match) return render(...match.slice(1));
@@ -331,36 +596,89 @@ function translateText(source) {
   return source;
 }
 
-function applyLocale() {
-  const locale = languageCatalog[currentLanguage] || languageCatalog.en;
-  document.documentElement.lang = currentLanguage;
-  document.documentElement.dir = locale.direction;
-  document.title = translateText(document.title);
+const originalTextValues = new WeakMap();
+const originalAttributeValues = new WeakMap();
+const translatedAttributeValues = new WeakMap();
 
-  document.querySelectorAll('[data-l10n]').forEach((element) => {
-    element.textContent = translateText(element.dataset.l10n);
-  });
+function translateTextNode(node) {
+  const parent = node.parentElement;
+  if (!parent || parent.closest('[data-l10n-skip]') || parent.closest('[data-l10n]')) return;
 
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  while (walker.nextNode()) {
-    const node = walker.currentNode;
-    if (node.parentElement.closest('[data-l10n-skip]') || node.parentElement.closest('[data-l10n]')) continue;
-    const source = node.nodeValue.replace(/\s+/g, ' ').trim();
-    if (!source) continue;
-    const translated = translateText(source);
-    if (translated !== source) node.nodeValue = node.nodeValue.replace(source, translated);
+  const original = originalTextValues.has(node) ? originalTextValues.get(node) : node.nodeValue;
+  originalTextValues.set(node, original);
+  const source = original.replace(/\s+/g, ' ').trim();
+  if (!source) return;
+
+  const translated = translateText(source);
+  if (translated === source) return;
+  const leading = original.match(/^\s*/)[0];
+  const trailing = original.match(/\s*$/)[0];
+  node.nodeValue = `${leading}${translated}${trailing}`;
+}
+
+function translateAttribute(element, attribute) {
+  const value = element.getAttribute(attribute);
+  if (!value) return;
+
+  let originals = originalAttributeValues.get(element);
+  if (!originals) {
+    originals = new Map();
+    originalAttributeValues.set(element, originals);
+  }
+  let translatedValues = translatedAttributeValues.get(element);
+  if (!translatedValues) {
+    translatedValues = new Map();
+    translatedAttributeValues.set(element, translatedValues);
   }
 
-  document.querySelectorAll('[placeholder],[aria-label],[title],[data-message]').forEach((element) => {
-    for (const attribute of ['placeholder', 'aria-label', 'title', 'data-message']) {
-      const source = element.getAttribute(attribute);
-      if (source) element.setAttribute(attribute, translateText(source));
+  if (!originals.has(attribute) || value !== translatedValues.get(attribute)) {
+    originals.set(attribute, value);
+  }
+  const translated = translateText(originals.get(attribute));
+  if (translated !== value) element.setAttribute(attribute, translated);
+  translatedValues.set(attribute, translated);
+}
+
+function translateSubtree(root) {
+  if (!root || !document.body) return;
+  if (root.nodeType === Node.TEXT_NODE) {
+    translateTextNode(root);
+    return;
+  }
+  const elements = root.nodeType === Node.ELEMENT_NODE
+    ? [root, ...root.querySelectorAll('*')]
+    : [];
+
+  elements.forEach((element) => {
+    if (element.hasAttribute('data-l10n')) {
+      element.textContent = translateText(element.dataset.l10n);
+    }
+  });
+
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) translateTextNode(walker.currentNode);
+
+  elements.forEach((element) => {
+    for (const attribute of ['alt', 'placeholder', 'aria-label', 'title', 'data-message']) {
+      translateAttribute(element, attribute);
     }
   });
 }
 
+const originalDocumentTitle = document.title;
+
+function applyLocale() {
+  const locale = languageCatalog[currentLanguage] || languageCatalog.en;
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = locale.direction;
+  document.title = translateText(originalDocumentTitle);
+  translateSubtree(document.body);
+}
+
 function setLanguage(language) {
-  if (!Object.hasOwn(languageCatalog, language)) return;
+  if (!Object.hasOwn(languageCatalog, language)) {
+    throw new RangeError(`Unsupported MUVY language: ${language}`);
+  }
   currentLanguage = language;
   try {
     localStorage.setItem('muvy-language', language);
@@ -381,3 +699,19 @@ window.MUVYLocale = {
 };
 
 applyLocale();
+
+const localeObserver = new MutationObserver((records) => {
+  records.forEach((record) => {
+    if (record.type === 'childList') {
+      record.addedNodes.forEach(translateSubtree);
+    } else {
+      translateAttribute(record.target, record.attributeName);
+    }
+  });
+});
+localeObserver.observe(document.body, {
+  childList: true,
+  subtree: true,
+  attributes: true,
+  attributeFilter: ['alt', 'placeholder', 'aria-label', 'title', 'data-message'],
+});

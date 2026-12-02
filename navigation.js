@@ -4,11 +4,6 @@ const appNavigationLinks = document.querySelectorAll(
   '.recognize-sidebar nav a, .watchlist-sidebar nav a, .profile-sidebar nav a, .settings-sidebar nav a'
 );
 
-document.querySelectorAll('.bottom-nav [data-theme-toggle]').forEach((toggle) => {
-  toggle.classList.remove('is-active', 'active');
-  toggle.removeAttribute('aria-current');
-});
-
 // NAVIGATION ROUTING: map the current page and each link to a shared page key.
 function navigationKeyFromPath(pathname) {
   const file = pathname.split('/').filter(Boolean).pop() || 'home.html';

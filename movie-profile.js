@@ -44,6 +44,20 @@
     return [hours ? `${hours}h` : '', remainder ? `${remainder}m` : ''].filter(Boolean).join(' ');
   }
 
+  function formatReleaseDate(value) {
+    const releaseYear = value.slice(0, 4) || yearFallback;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return releaseYear;
+    const date = new Date(`${value}T00:00:00Z`);
+    if (Number.isNaN(date.getTime())) return releaseYear;
+    const locale = window.MUVYLocale?.getTMDBLanguage?.() || document.documentElement.lang || 'en-US';
+    return new Intl.DateTimeFormat(locale, {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      timeZone: 'UTC',
+    }).format(date);
+  }
+
   function getGenreNames(movie) {
     const names = Array.isArray(movie.genres)
       ? movie.genres.map((genre) => genre?.name).filter((name) => typeof name === 'string' && name.trim())
@@ -53,20 +67,21 @@
 
   function renderMetadata(movie) {
     const releaseDate = movie.release_date || movie.first_air_date || '';
-    const releaseYear = releaseDate.slice(0, 4) || yearFallback;
+    const releaseLabel = formatReleaseDate(releaseDate);
     const runtime = formatRuntime(movie.runtime);
-    const meta = [releaseYear, media === 'tv' ? 'TV Series' : 'Movie', runtime].filter(Boolean);
+    const meta = [releaseLabel, media === 'tv' ? 'TV Series' : 'Movie', runtime].filter(Boolean);
     metaElement.replaceChildren(...meta.map((value) => {
       const item = document.createElement('span');
       item.textContent = value;
       return item;
     }));
 
+    ratingElement.hidden = true;
     if (Number.isFinite(movie.vote_average) && movie.vote_average > 0) {
       const votes = Number.isFinite(movie.vote_count) && movie.vote_count > 0
         ? ` (${new Intl.NumberFormat(undefined, { notation: 'compact', maximumFractionDigits: 1 }).format(movie.vote_count)} votes)`
         : '';
-      ratingElement.textContent = `★ ${movie.vote_average.toFixed(1)}${votes}`;
+      ratingElement.textContent = `★ ${movie.vote_average.toFixed(1)}/10 · TMDb${votes}`;
       ratingElement.hidden = false;
     }
 
@@ -141,34 +156,87 @@
     document.getElementById('production-section').hidden = false;
   }
 
+  function getProviderRegion() {
+    const locales = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language];
+    for (const locale of locales) {
+      const region = typeof locale === 'string'
+        ? locale.split('-').slice(1).find((part) => /^[A-Za-z]{2}$/.test(part))
+        : null;
+      if (region) return region.toUpperCase();
+    }
+    return null;
+  }
+
+  function setProviderEmpty(message) {
+    const emptyState = document.getElementById('provider-empty');
+    emptyState.textContent = message;
+    emptyState.hidden = false;
+    document.getElementById('profile-providers').replaceChildren();
+  }
+
   function renderProviders(regions) {
-    if (!regions || typeof regions !== 'object') return;
-    const region = navigator.language.split('-')[1]?.toUpperCase();
-    const available = region ? regions[region] : null;
-    if (!available) return;
+    const region = getProviderRegion();
+    const regionLabel = document.getElementById('provider-region');
+    regionLabel.textContent = region ? `· ${region}` : '';
+    const container = document.getElementById('profile-providers');
+    container.replaceChildren();
+
+    if (!region) {
+      setProviderEmpty('Streaming availability cannot be shown because a region was not detected.');
+      return;
+    }
+    if (!regions || typeof regions !== 'object' || !regions[region]) {
+      setProviderEmpty(`Streaming availability information is not available for ${region}.`);
+      return;
+    }
+
+    const available = regions[region];
     const providers = [
-      ...(available.flatrate || []).map((provider) => ({ ...provider, availability: 'Stream' })),
+      ...(available.flatrate || []).map((provider) => ({ ...provider, availability: 'Subscription' })),
       ...(available.free || []).map((provider) => ({ ...provider, availability: 'Free' })),
       ...(available.ads || []).map((provider) => ({ ...provider, availability: 'With ads' })),
       ...(available.rent || []).map((provider) => ({ ...provider, availability: 'Rent' })),
       ...(available.buy || []).map((provider) => ({ ...provider, availability: 'Buy' })),
-    ];
+    ].filter((provider) => typeof provider.provider_name === 'string' && provider.provider_name.trim());
     const uniqueProviders = [...new Map(providers.map((provider) => [`${provider.provider_id}:${provider.availability}`, provider])).values()];
-    if (!uniqueProviders.length) return;
-    document.getElementById('provider-region').textContent = `(${region})`;
-    const container = document.getElementById('profile-providers');
+    if (!uniqueProviders.length) {
+      setProviderEmpty(`No streaming providers were listed for ${region}.`);
+      return;
+    }
+
+    const watchLink = typeof available.link === 'string' && /^https:\/\/[^\s]+$/i.test(available.link)
+      ? available.link
+      : '';
     container.replaceChildren(...uniqueProviders.map((provider) => {
-      const item = available.link ? document.createElement('a') : document.createElement('span');
+      const item = watchLink ? document.createElement('a') : document.createElement('span');
       item.className = 'watch-provider';
-      if (available.link) {
-        item.href = available.link;
+      if (watchLink) {
+        item.href = watchLink;
         item.target = '_blank';
         item.rel = 'noopener noreferrer';
+        item.title = `View ${title} availability options for ${region}`;
       }
-      item.textContent = `${provider.provider_name} · ${provider.availability}`;
+      if (typeof provider.logo_path === 'string' && provider.logo_path.startsWith('/')) {
+        const logo = document.createElement('img');
+        logo.src = `${imageBase}w92${provider.logo_path}`;
+        logo.alt = '';
+        logo.setAttribute('aria-hidden', 'true');
+        logo.addEventListener('error', () => logo.remove(), { once: true });
+        item.append(logo);
+      }
+      const copy = document.createElement('span');
+      copy.className = 'watch-provider-copy';
+      const name = document.createElement('strong');
+      name.textContent = provider.provider_name;
+      const availability = document.createElement('small');
+      availability.textContent = provider.availability;
+      copy.append(name, availability);
+      item.append(copy);
       return item;
     }));
-    document.getElementById('provider-section').hidden = false;
+    document.getElementById('provider-empty').hidden = true;
   }
 
   function renderRecommendations(recommendations) {
@@ -215,7 +283,14 @@
 
   async function loadDetails() {
     const apiBase = window.MUVY_API_BASE_URL;
-    if (!apiBase || media === 'tv') return;
+    if (!apiBase) {
+      setProviderEmpty('Streaming availability could not be loaded.');
+      return;
+    }
+    if (media === 'tv') {
+      setProviderEmpty('Streaming availability for this title type is not available.');
+      return;
+    }
 
     let matchedId = tmdbId;
     if (!matchedId) {
@@ -225,7 +300,10 @@
       const yearMatch = yearFallback && exactMatches.find((movie) => (movie.release_date || '').startsWith(yearFallback));
       matchedId = yearMatch?.id || exactMatches[0]?.id || null;
     }
-    if (!matchedId) return;
+    if (!matchedId) {
+      setProviderEmpty('Streaming availability information is not available for this title.');
+      return;
+    }
     currentDetails = await fetchJson(`${apiBase}/tmdb/movies/${matchedId}`);
     renderMetadata(currentDetails);
   }
@@ -277,15 +355,33 @@
     }
   }));
 
+  async function copyMovieLink(url) {
+    if (typeof navigator.clipboard?.writeText === 'function') {
+      await navigator.clipboard.writeText(url);
+      return;
+    }
+
+    const copyField = document.createElement('textarea');
+    copyField.value = url;
+    copyField.setAttribute('readonly', '');
+    copyField.style.position = 'fixed';
+    copyField.style.opacity = '0';
+    document.body.append(copyField);
+    try {
+      copyField.select();
+      if (!document.execCommand('copy')) throw new Error('Clipboard copy was rejected.');
+    } finally {
+      copyField.remove();
+    }
+  }
+
   document.getElementById('share-movie').addEventListener('click', async () => {
     try {
-      if (navigator.share) {
-        await navigator.share({ title: `${title} | MUVY`, url: window.location.href });
-      } else if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(window.location.href);
-        setStatus('Movie link copied.');
+      if (typeof navigator.share === 'function') {
+        await navigator.share({ title, text: title, url: window.location.href });
       } else {
-        throw new Error('Sharing is not supported in this browser.');
+        await copyMovieLink(window.location.href);
+        setStatus('Movie link copied.');
       }
     } catch (error) {
       if (error.name !== 'AbortError') {
@@ -303,5 +399,6 @@
   loadDetails().catch((error) => {
     console.error('Unable to load movie details:', error);
     setStatus('Some movie details could not be loaded.');
+    setProviderEmpty('Streaming availability could not be loaded.');
   });
 })();

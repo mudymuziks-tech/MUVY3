@@ -1,6 +1,6 @@
 /* Mobile-first home styles for the header, recognition cards, movie rails, capture dialog, and bottom nav. */
 :root {
-  --home-bg: #07101b;
+  --home-bg: #080611;
   --home-panel: #111c2a;
   --home-muted: #9da9ba;
   --home-purple: #8c4cff;
@@ -728,5 +728,4 @@ body.home-body {
 /* Keep the desktop recognition-card chevron readable and decorative inside its button. */
 @media (min-width: 1000px) {
   .recognize-action::after { content: "\203A"; font-size: 1.35rem; line-height: 1; pointer-events: none; }
-  .sidebar-theme-toggle { border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 }

@@ -1,19 +1,9 @@
 (() => {
   const isHomePage=document.body.classList.contains('home-body')&&!document.body.classList.contains('explore-body');
-  const bindBackControl=control=>{
-    if(control.dataset.appBackBound)return;
-    control.dataset.appBackBound='true';
-    control.addEventListener('click',event=>{
-      if(window.history.length>1){
-        event.preventDefault();
-        window.history.back();
-      }
-    });
-  };
-  document.querySelectorAll('[data-app-back]').forEach(bindBackControl);
+  const isBacklessPage=document.body.dataset.noBack==='true';
   const header=document.querySelector('.muvy-header');
   const brandSide=header?.querySelector('.brand-side');
-  if(brandSide&&!isHomePage&&!document.querySelector('[data-app-back]')){
+  if(brandSide&&!isHomePage&&!isBacklessPage&&!document.querySelector('[data-app-back]')){
     const backLink=document.createElement('a');
     backLink.className='muvy-history-back';
     backLink.href='home.html';
@@ -21,9 +11,23 @@
     backLink.setAttribute('aria-label','Go back to previous page');
     backLink.title='Go back';
     backLink.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    backLink.addEventListener('click',event=>{
+      const currentUrl=new URL(window.location.href);
+      const previousUrl=document.referrer?new URL(document.referrer):null;
+      const sameApp=previousUrl&&previousUrl.href!==currentUrl.href&&previousUrl.protocol===currentUrl.protocol&&(currentUrl.protocol==='file:'?new URL('.',previousUrl).pathname===new URL('.',currentUrl).pathname:previousUrl.origin===currentUrl.origin);
+      if(!sameApp||window.history.length<=1)return;
+      event.preventDefault();
+      window.history.back();
+    });
     brandSide.prepend(backLink);
-    bindBackControl(backLink);
   }
+  document.querySelectorAll('.floating-nav a[href]').forEach(link=>{
+    const linkPath=new URL(link.href,window.location.href).pathname;
+    const active=linkPath===window.location.pathname;
+    link.classList.toggle('active',active);
+    if(active)link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
   const menuButton=isHomePage?document.querySelector('#app-menu-button'):null;
   const menuPanel=isHomePage?document.querySelector('#app-menu-panel'):null;
   let menuBackdrop;
@@ -40,7 +44,7 @@
     <a class="menu-option" href="app-info.html#privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Privacy Policy</span></a>
     <a class="menu-option" href="app-info.html#terms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5m-9 4h5m-5 4h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Terms and Conditions</span></a>
     <a class="menu-option" href="settings.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Settings</span></a>
-    <label class="menu-theme-row"><span>Light/Dark Mode</span><input type="checkbox" role="switch" data-theme-toggle aria-label="Light/Dark Mode"><i aria-hidden="true"></i></label>`;
+    `;
   if(menuButton&&menuPanel){
     menuPanel.className='muvy-menu';
     menuPanel.innerHTML=menuMarkup;
@@ -129,7 +133,7 @@
       event.preventDefault();event.stopPropagation();
       const list=getSaved();const index=list.findIndex(item=>item.title===title);
       if(index>=0){list.splice(index,1);button.classList.remove('is-saved');button.setAttribute('aria-pressed','false');button.textContent='';showToast(`${title} removed from Bookmarks`)}
-      else{list.push({title,image,year:link?.dataset.year||'',genres:link?.dataset.genres||''});button.classList.add('is-saved');button.setAttribute('aria-pressed','true');button.textContent='';showToast(`${title} added to Bookmarks`)}
+      else{list.push({title,image,year:link?.dataset.year||'',genres:link?.dataset.genres||'',media:link?.dataset.media||'movie'});button.classList.add('is-saved');button.setAttribute('aria-pressed','true');button.textContent='';showToast(`${title} added to Bookmarks`)}
       setSaved(list);
     });
   });
@@ -167,6 +171,8 @@
         const active=index===activeSlide;
         slide.classList.toggle('is-active',active);
         slide.setAttribute('aria-hidden',String(!active));
+        const link=slide.querySelector('a');
+        if(link)link.tabIndex=active?0:-1;
       });
     };
     const clearTimer=()=>window.clearInterval(timer);
@@ -201,13 +207,15 @@
     let wheelLocked=false;
     let wheelResetTimer;
     const render=()=>{
-      const step=Math.min(coverflow.clientWidth*.37,(cards[0]?.getBoundingClientRect().width||0)*.92);
+      const cardWidth=cards[0]?parseFloat(getComputedStyle(cards[0]).width):0;
+      const step=Math.min(coverflow.clientWidth*.3,cardWidth*.92);
+      const maxVisibleDepth=coverflow.clientWidth<600?1:2;
       cards.forEach((card,cardIndex)=>{
         let distance=(cardIndex-index+cards.length)%cards.length;
         if(distance>cards.length/2)distance-=cards.length;
         if(cards.length%2===0&&Math.abs(distance)===cards.length/2)distance=-Math.sign(lastDirection||1)*Math.abs(distance);
         const depth=Math.abs(distance);
-        const visible=depth<=2;
+        const visible=depth<=maxVisibleDepth;
         const scale=depth===0?1:depth===1?.84:.68;
         card.classList.toggle('cover-focus',depth===0);
         card.classList.toggle('cover-left',distance<0&&visible);
@@ -305,10 +313,35 @@
     },{passive:false});
     render();
   }
-  document.querySelectorAll('[data-chat-prompt]').forEach(button=>button.addEventListener('click',()=>{const input=document.getElementById('ai-input');if(input){input.value=button.dataset.chatPrompt;input.focus()}}));
-  const chatForm=document.getElementById('ai-chat-form');
-  chatForm?.addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('ai-input');const text=input?.value.trim();if(!text)return;const log=document.getElementById('ai-chat-log');const user=document.createElement('div');user.className='chat-bubble user-bubble';user.textContent=text;log.append(user);const reply=document.createElement('div');reply.className='chat-bubble assistant-bubble';reply.textContent='MUVY AI discovery is being connected. Your prompt is ready for the discovery engine in a later integration step.';log.append(reply);input.value='';log.scrollTop=log.scrollHeight;});
   const savedGrid=document.getElementById('saved-movies-grid');
-  if(savedGrid){const list=getSaved();if(!list.length){savedGrid.innerHTML='<div class="saved-empty"><span>▣</span><h2>Your collection starts here</h2><p>Bookmark movies anywhere in MUVY and they will appear here.</p><a href="home.html">Browse movies</a></div>'}else{savedGrid.innerHTML=list.map(item=>`<article class="saved-card"><img src="${escapeHtml(item.image)}" alt=""><div><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.genres||'Bookmarked movie')}</small><button type="button" data-remove-saved="${escapeHtml(item.title)}">Remove</button></div></article>`).join('');savedGrid.querySelectorAll('[data-remove-saved]').forEach(button=>button.addEventListener('click',()=>{setSaved(getSaved().filter(item=>item.title!==button.dataset.removeSaved));location.reload()}));}}
+  if(savedGrid){
+    const renderSavedMovies=()=>{
+      const list=getSaved().filter(item=>item&&typeof item.title==='string');
+      if(!list.length){
+        savedGrid.innerHTML='<div class="bookmarks-empty"><p>Bookmark movies anywhere in MUVY and they will appear here.</p><a href="home.html">Browse Movies</a></div>';
+        return;
+      }
+      savedGrid.innerHTML=list.map(item=>{
+        const detailParams=new URLSearchParams({
+          title:item.title,
+          image:item.image||'',
+          year:item.year||'',
+          media:item.media||'movie',
+          genres:item.genres||''
+        });
+        const detailHref=`movie-profile.html?${detailParams.toString()}`;
+        const metadata=[item.year,item.genres||'Bookmarked movie'].filter(Boolean).join(' · ');
+        const poster=typeof item.image==='string'&&item.image?`<img src="${escapeHtml(item.image)}" alt="${escapeHtml(`${item.title} poster`)}">`:'<span class="bookmark-row-poster-placeholder" aria-hidden="true"></span>';
+        return `<article class="bookmark-row"><a class="bookmark-row-link" href="${escapeHtml(detailHref)}">${poster}<span class="bookmark-row-copy"><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(metadata)}</small></span></a><button type="button" data-remove-saved="${escapeHtml(item.title)}" aria-label="Remove ${escapeHtml(item.title)} from Bookmarks">Remove</button></article>`;
+      }).join('');
+    };
+    savedGrid.addEventListener('click',event=>{
+      const button=event.target.closest('[data-remove-saved]');
+      if(!button)return;
+      setSaved(getSaved().filter(item=>item.title!==button.dataset.removeSaved));
+      renderSavedMovies();
+    });
+    renderSavedMovies();
+  }
   function escapeHtml(value){return String(value||'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
 })();

@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07101b">
+  <meta name="theme-color" content="#080611">
   <title>Settings | MUVY</title>
   <script src="theme-init.js"></script>
   <link rel="stylesheet" href="style.css">
@@ -52,9 +52,6 @@
           <span>Settings</span>
         </a>
 
-        <button class="sidebar-theme-toggle" data-theme-toggle type="button" aria-label="Switch to light mode" aria-pressed="false"><img src="images/nav%20tools/light_mode_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
-          <span>Theme</span>
-        </button>
       </nav>
       <a class="sidebar-premium" href="settings.html#premium" data-premium-upsell><span>Go Premium</span><span aria-hidden="true">›</span></a>
       <a class="settings-logout sidebar-logout" href="login.html?logout=1"><img src="images/nav%20tools/logout_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="" aria-hidden="true"><span>Log Out</span></a>
@@ -68,7 +65,7 @@
         <div class="settings-options">
           <a class="settings-option" href="profile-details.html"><span class="settings-option-icon" aria-hidden="true"><img src="images/nav%20tools/account_circle_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt=""></span><strong>Edit Profile</strong><span class="settings-option-arrow" aria-hidden="true">›</span></a>
           <a class="settings-option" href="app-info.html#privacy"><span class="settings-option-icon" aria-hidden="true"><img src="images/nav%20tools/encrypted_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt=""></span><strong>Privacy &amp; Security</strong><span class="settings-option-arrow" aria-hidden="true">›</span></a>
-          <div class="settings-option is-unavailable" aria-disabled="true" title="Linked account management is not available yet."><span class="settings-option-icon" aria-hidden="true"><img src="images/nav%20tools/currency_exchange_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt=""></span><strong>Linked Accounts</strong><span class="settings-option-state">Not available yet</span></div>
+          <div class="settings-option is-unavailable" aria-disabled="true" title="Not available yet."><span class="settings-option-icon" aria-hidden="true"><img src="images/nav%20tools/currency_exchange_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt=""></span><strong>Linked Accounts</strong><span class="settings-option-state">Not available yet</span></div>
         </div>
       </section>
 
@@ -76,7 +73,7 @@
         <h2 id="preferences-settings-title">Preferences</h2>
         <div class="settings-options">
           <a class="settings-option" href="language.html"><span class="settings-option-icon" aria-hidden="true"><img src="images/nav%20tools/browse_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt=""></span><strong>Language</strong><span class="settings-option-value" id="settings-language-name" data-l10n-skip>English</span><span class="settings-option-arrow" aria-hidden="true">›</span></a>
-          <div class="settings-option is-unavailable" aria-disabled="true" title="Content preferences are not available yet."><span class="settings-option-icon" aria-hidden="true"><img src="images/nav%20tools/tune_37dp_E3E3E3_FILL0_wght400_GRAD0_opsz40.svg" alt=""></span><strong>Content Preferences</strong><span class="settings-option-state">Not available yet</span></div>
+          <div class="settings-option is-unavailable" aria-disabled="true" title="Not available yet."><span class="settings-option-icon" aria-hidden="true"><img src="images/nav%20tools/tune_37dp_E3E3E3_FILL0_wght400_GRAD0_opsz40.svg" alt=""></span><strong>Content Preferences</strong><span class="settings-option-state">Not available yet</span></div>
           <a class="settings-option" id="notifications" href="notifications.html"><span class="settings-option-icon" aria-hidden="true"><img src="images/nav%20tools/notifications_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt=""></span><strong>Notifications</strong><span class="settings-option-arrow" aria-hidden="true">›</span></a>
         </div>
       </section>
@@ -86,7 +83,6 @@
         <div class="settings-options">
           <a class="settings-option" href="app-info.html#about"><span class="settings-option-icon" aria-hidden="true"><img src="images/nav%20tools/help_center_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt=""></span><strong>About MUVY</strong><span class="settings-option-arrow" aria-hidden="true">›</span></a>
           <a class="settings-option" href="app-info.html#contact"><span class="settings-option-icon" aria-hidden="true"><img src="images/nav%20tools/help_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt=""></span><strong>Help &amp; Support</strong><span class="settings-option-arrow" aria-hidden="true">›</span></a>
-          <label class="settings-option settings-appearance-option" for="theme-toggle"><span class="settings-option-icon" aria-hidden="true"><img src="images/nav%20tools/dark_mode_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt=""></span><strong>Appearance</strong><input id="theme-toggle" type="checkbox" role="switch" aria-label="Use light mode"></label>
         </div>
       </section>
       <section class="settings-group" id="premium" aria-labelledby="premium-settings-title">
@@ -97,7 +93,7 @@
     <nav class="floating-nav settings-bottom-nav" aria-label="Primary navigation">
       <a href="home.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg></span><span>Home</span></a>
       <a href="recognize.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="11" r="3.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m14.5 13.5 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Discover</span></a>
-      <a href="ai.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/><path d="m19 2 .7 2.3L22 5l-2.3.7L19 8l-.7-2.3L16 5l2.3-.7z" fill="currentColor"/></svg></span><span>AI</span></a>
+      <a href="notifications.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Notifications</span></a>
     </nav>
   </div>
 

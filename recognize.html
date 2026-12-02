@@ -4,56 +4,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07101b">
+  <meta name="theme-color" content="#080611">
   <title>Discover &amp; Recognize | MUVY</title>
   <script src="theme-init.js"></script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="recognize.css">
   <link rel="stylesheet" href="theme.css">
-  <link rel="stylesheet" href="muvy-app.css">
   <link rel="stylesheet" href="muvy-discover.css">
+  <link rel="stylesheet" href="muvy-app.css">
 </head>
-<body class="recognize-body">
+<body class="recognize-body" data-no-back="true">
   <div class="recognize-shell muvy-shell">
     <header class="muvy-header">
       <div class="brand-side">
-        <a class="muvy-history-back" href="home.html" data-app-back aria-label="Go back to previous page" title="Go back">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
         <span class="muvy-page-heading" id="recognize-page-title">DISCOVER</span>
       </div>
     </header>
 
     <main class="recognize-main">
       <div class="recognize-intro">
-        <p class="recognize-eyebrow">Recognize</p>
         <h2>Find the movie in a moment.</h2>
-        <p class="recognize-description">Recognize a movie from a clip or its sound.</p>
       </div>
       <div class="recognize-list">
         <button class="recognize-choice" id="audio-choice" type="button">
           <span class="recognize-choice-icon audio-choice-icon"><img src="images/nav%20tools/mic_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt=""></span>
-          <span class="recognize-choice-copy"><strong>Sound recognition</strong><small>Listen to a scene and find the movie.</small></span>
+          <span class="recognize-choice-copy"><strong>Sound recognition</strong></span>
           <svg class="choice-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <button class="recognize-choice" id="upload-choice" type="button">
           <span class="recognize-choice-icon upload-choice-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="recognize-choice-copy"><strong>Clip upload</strong><small>Choose a short video from your device.</small></span>
+          <span class="recognize-choice-copy"><strong>Clip upload</strong></span>
           <svg class="choice-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
+        <a class="recognize-choice ai-chat-choice" href="ai.html" aria-label="Chat with MUVY AI">
+          <span class="recognize-choice-icon ai-chat-choice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/><path d="m19 2 .7 2.3L22 5l-2.3.7L19 8l-.7-2.3L16 5l2.3-.7z" fill="currentColor"/></svg></span>
+          <span class="recognize-choice-copy"><strong>Chat with MUVY AI</strong><small>Ask about a movie or attach a screenshot.</small></span>
+          <svg class="choice-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
 
-      <section class="recognition-history" aria-labelledby="recognition-history-title">
-        <div class="recognition-history-heading">
-          <div><p class="recognition-history-eyebrow">YOUR ACTIVITY</p><h2 id="recognition-history-title">Recognition history</h2></div>
-        </div>
-        <div class="recognition-history-empty">
-          <span class="recognition-history-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5z" stroke="currentColor" stroke-width="1.5"/><path d="M8 8h8M8 12h8M8 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-          <p>Movies you identify with MUVY will appear here.</p>
-        </div>
-      </section>
-
-      <input class="visually-hidden" id="clip-picker" type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/x-msvideo,video/webm,video/x-m4v">
+      <input class="visually-hidden" id="clip-picker" type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/x-msvideo,video/webm,video/x-m4v" aria-label="Upload a short video clip" tabindex="-1">
       <div class="audio-feedback" id="audio-feedback" hidden>
         <p id="audio-status" role="status" aria-live="polite"></p>
         <button id="stop-audio" type="button" hidden>Stop listening</button>
@@ -132,7 +122,7 @@
       </div>
     </section>
 
-    <nav class="floating-nav" aria-label="Primary navigation"><a href="home.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg></span><span>Home</span></a><a class="active" href="recognize.html" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="11" r="3.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m14.5 13.5 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Discover</span></a><a href="ai.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.5a2.5 2.5 0 0 1-1-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h8M8 12.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span>AI</span></a></nav>
+    <nav class="floating-nav" aria-label="Primary navigation"><a href="home.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg></span><span>Home</span></a><a class="active" href="recognize.html" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="11" r="3.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m14.5 13.5 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Discover</span></a><a href="notifications.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Notifications</span></a></nav>
 
     <dialog class="capture-dialog" id="capture-dialog" aria-labelledby="capture-title">
       <div class="capture-sheet">

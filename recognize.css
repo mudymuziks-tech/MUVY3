@@ -1,5 +1,5 @@
 /* Recognition-page card layout, capture feedback, and responsive dialog styling. */
-:root { --recognize-bg: #07101b; --recognize-card: #142131; --recognize-muted: #a8b3c2; --recognize-purple: #a578ff; }
+:root { --recognize-bg: #080611; --recognize-card: #142131; --recognize-muted: #a8b3c2; --recognize-purple: #a578ff; }
 body.recognize-body {
   min-width: 320px;
   min-height: 100vh;
@@ -172,6 +172,10 @@ html[data-theme="light"] .match-result-back { color: #59349a; }
 .upload-choice-icon { background: rgba(110, 105, 228, .18); }
 .upload-choice-icon svg { color: #9c8cff; }
 .recognize-choice-copy { display: grid; gap: 4px; min-width: 0; }
+.ai-chat-choice { color: inherit; text-decoration: none; }
+.ai-chat-choice .ai-chat-choice-icon { background: rgba(168, 60, 255, .18); color: #c28aff; }
+.ai-chat-choice .ai-chat-choice-icon svg { width: 25px; height: 25px; }
+.ai-chat-choice:hover { border-color: rgba(168, 60, 255, .55); }
 .recognize-choice-copy strong { font-size: .84rem; font-weight: 700; }
 .recognize-choice-copy small { color: #abb6c5; font-size: .7rem; line-height: 1.4; }
 .choice-arrow { width: 18px; height: 18px; color: #dce3ed; }

@@ -1,8 +1,61 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080611"><title>AI Discovery | MUVY</title><script src="theme-init.js"></script><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="muvy-app.css"><link rel="stylesheet" href="muvy-pages.css"></head><body class="muvy-page"><div class="muvy-shell">
-<header class="muvy-header"><div class="brand-side"><button class="menu-trigger" id="app-menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="app-menu-panel"><span></span><span></span><span></span></button><span class="muvy-page-heading">AI DISCOVERY</span></div></header>
-<nav class="muvy-menu" id="app-menu-panel" hidden><div class="menu-top"><span>YOUR SPACE</span><button id="app-menu-close" aria-label="Close menu">×</button></div><a href="watchlist.html">▣ &nbsp; Saved movies</a><a href="profile.html">◉ &nbsp; Profile</a><a href="settings.html">⚙ &nbsp; Settings</a></nav>
-<main class="ai-main"><div class="page-eyebrow">MUVY INTELLIGENCE</div><h1>Tell me what you're<br><span>looking for.</span></h1><p class="ai-intro">A scene you remember. A story you can't quite place. Or just a feeling. Let's find your next movie.</p>
-<div class="ai-chat-panel"><div class="ai-chat-heading"><span class="ai-orb">✦</span><div><strong>MUVY AI</strong><small>Entertainment discovery assistant</small></div><span class="online-dot"></span></div><div class="ai-chat-log" id="ai-chat-log"><div class="chat-bubble assistant-bubble">Hey! Describe a movie you remember, tell me what mood you're in, or ask me to recommend something.</div></div><form id="ai-chat-form" class="ai-input-row"><input id="ai-input" type="text" placeholder="Describe a movie, scene or mood…" autocomplete="off"><button type="submit" aria-label="Send message">↑</button></form></div>
-<div class="prompt-heading">NOT SURE WHERE TO START?</div><div class="prompt-chips"><button data-chat-prompt="Find a psychological thriller with an unexpected ending">A mind-bending thriller</button><button data-chat-prompt="I remember a movie about a child who could see things others couldn't">Help me remember a movie</button><button data-chat-prompt="Recommend a great African drama released recently">Something African</button><button data-chat-prompt="I want a light, funny movie for tonight">Something light tonight</button></div>
-<div class="ai-note">AI discovery is currently a frontend preview. Live conversational search will be connected to MUVY's discovery backend.</div></main>
-<nav class="floating-nav" aria-label="Primary navigation"><a href="home.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg></span><span>Home</span></a><a href="recognize.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="11" r="3.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m14.5 13.5 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Discover</span></a><a class="active" href="ai.html" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.5a2.5 2.5 0 0 1-1-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h8M8 12.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span>AI</span></a></nav></div><script src="muvy-app.js" defer></script><script src="theme.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080611">
+  <title>AI Chat | MUVY</title>
+  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="muvy-app.css">
+</head>
+<body class="muvy-page ai-chat-body">
+  <div class="ai-chat-shell">
+    <header class="ai-chat-header">
+      <div class="brand-side">
+        <a class="ai-chat-back" href="home.html" data-app-back data-app-back-history aria-label="Go back to previous page" title="Go back">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="ai-chat-identity"><strong>MUVY AI</strong></div>
+      </div>
+    </header>
+
+    <main class="ai-chat-main">
+      <section class="ai-chat-log" id="ai-chat-log" role="log" aria-label="MUVY AI conversation" aria-live="polite" aria-relevant="additions">
+        <div class="ai-chat-empty" id="ai-chat-empty">
+          <h1>Start a conversation</h1>
+          <p>Ask about a movie or attach a screenshot.</p>
+          <p class="ai-chat-availability">Movie recognition can check screenshots when configured; text chat isn't connected yet.</p>
+        </div>
+      </section>
+
+      <div class="ai-chat-composer-dock">
+        <div class="ai-image-preview" id="ai-image-preview" role="group" aria-label="Image preview" hidden>
+          <img id="ai-image-preview-image" alt="Image preview">
+          <span class="ai-image-preview-name" id="ai-image-preview-name"></span>
+          <button class="ai-image-remove" id="ai-image-remove" type="button" aria-label="Remove attachment">×</button>
+        </div>
+        <form class="ai-chat-composer" id="ai-chat-form">
+          <input class="ai-image-input" id="ai-image-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-hidden="true" tabindex="-1" hidden>
+          <button class="ai-attach-button" id="ai-attach-button" type="button" aria-label="Attach image">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m20.5 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <textarea id="ai-input" rows="1" placeholder="Describe a movie, scene or mood…" autocomplete="off" aria-label="Message MUVY AI"></textarea>
+          <button class="ai-send-button" id="ai-send-button" type="submit" aria-label="Send message" disabled>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0L6 11m6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+        <p class="ai-chat-status" id="ai-chat-status" role="status" aria-live="polite"></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="api-config.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="ai-chat.js" defer></script>
+  <script src="muvy-app.js" defer></script>
+  <script src="back.js" defer></script>
+  <script src="theme.js" defer></script>
+</body>
+</html>

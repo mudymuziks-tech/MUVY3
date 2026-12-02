@@ -261,13 +261,20 @@
 
   const viewport = window.visualViewport;
   if (viewport) {
-    const updateKeyboardInset = () => {
-      const inset = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
-      document.documentElement.style.setProperty('--ai-chat-keyboard-inset', `${inset}px`);
+    let viewportUpdateScheduled = false;
+    const updateChatViewport = () => {
+      if (viewportUpdateScheduled) return;
+      viewportUpdateScheduled = true;
+      window.requestAnimationFrame(() => {
+        viewportUpdateScheduled = false;
+        document.documentElement.style.setProperty('--ai-chat-viewport-height', `${viewport.height}px`);
+        document.documentElement.style.setProperty('--ai-chat-viewport-top', `${viewport.offsetTop}px`);
+      });
     };
-    viewport.addEventListener('resize', updateKeyboardInset);
-    viewport.addEventListener('scroll', updateKeyboardInset);
-    updateKeyboardInset();
+    viewport.addEventListener('resize', updateChatViewport);
+    viewport.addEventListener('scroll', updateChatViewport);
+    window.addEventListener('resize', updateChatViewport);
+    updateChatViewport();
   }
 
   window.addEventListener('pagehide', (event) => {

@@ -304,7 +304,7 @@ html[data-theme="light"] .menu-account-copy small{color:#686778}
 html[data-theme="light"] .notification-header-title{color:#282638}
 
 .ai-chat-body{overflow:hidden;overscroll-behavior:none}
-.ai-chat-shell{display:flex;width:min(100%,1080px);height:100vh;height:100dvh;min-height:100svh;flex-direction:column;margin:0 auto;padding:0 clamp(16px,3vw,34px)}
+.ai-chat-shell{position:fixed;top:var(--ai-chat-viewport-top,0px);right:0;left:0;display:flex;width:min(100%,1080px);height:100vh;height:var(--ai-chat-viewport-height,100dvh);min-height:0;flex-direction:column;margin:0 auto;padding:0 clamp(16px,3vw,34px)}
 .ai-chat-header{display:flex;min-height:72px;flex:0 0 72px;align-items:center;border-bottom:1px solid rgba(255,255,255,.08);background:transparent}
 .ai-chat-header .brand-side{display:flex;align-items:center;gap:15px}
 .ai-chat-back{display:grid;width:40px;height:40px;place-items:center;border:1px solid rgba(255,255,255,.12);border-radius:50%;color:#e9e2f5;text-decoration:none}
@@ -322,7 +322,7 @@ html[data-theme="light"] .notification-header-title{color:#282638}
 .ai-chat-message.is-notice{max-width:min(86%,620px);border-color:rgba(203,175,255,.14);background:rgba(255,255,255,.035);color:#c3bacf}
 .ai-chat-message-text{overflow-wrap:anywhere;white-space:pre-wrap;font-size:.89rem;line-height:1.55}
 .ai-chat-message-image{display:block;width:auto;max-width:min(100%,360px);max-height:360px;align-self:flex-start;border-radius:13px;object-fit:contain}
-.ai-chat-composer-dock{position:fixed;z-index:45;right:50%;bottom:calc(12px + env(safe-area-inset-bottom) + var(--ai-chat-keyboard-inset,0px));width:min(900px,calc(100vw - 32px));transform:translateX(50%)}
+.ai-chat-composer-dock{position:absolute;z-index:45;right:50%;bottom:calc(12px + env(safe-area-inset-bottom));width:min(900px,calc(100vw - 32px));transform:translateX(50%)}
 .ai-image-preview{display:flex;width:fit-content;max-width:100%;align-items:center;gap:10px;margin:0 0 8px;padding:7px 9px;border:1px solid rgba(174,120,255,.35);border-radius:15px;background:rgba(25,17,42,.96);box-shadow:0 8px 24px #0007}
 .ai-image-preview[hidden]{display:none}
 .ai-image-preview>img{width:52px;height:52px;flex:0 0 52px;border-radius:9px;object-fit:cover}

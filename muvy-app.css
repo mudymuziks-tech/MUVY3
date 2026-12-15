@@ -1111,3 +1111,7 @@ html[data-theme="light"] .muvy-history-back{border-color:rgba(45,42,59,.14);back
 /* Shared account avatar rendering */
 .avatar-fallback[data-muvy-avatar],.menu-avatar[data-muvy-avatar]{overflow:hidden}
 [data-muvy-avatar] img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover}
+
+/* Make every shared account avatar circular, including header and menu image slots. */
+[data-muvy-avatar]{display:grid;place-items:center;overflow:hidden;border-radius:50%;}
+[data-muvy-avatar] img{display:block;width:100%;height:100%;min-width:0;min-height:0;border-radius:50%;object-fit:cover;}

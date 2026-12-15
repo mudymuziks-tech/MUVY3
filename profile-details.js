@@ -3,12 +3,12 @@
  const key='muvyLocalSession', form=document.getElementById('edit-profile-form'); if(!form)return;
  let store; try{localStorage.setItem('__muvy_storage_check__','1');localStorage.removeItem('__muvy_storage_check__');store=localStorage;}catch{store=sessionStorage;}
  const $=id=>document.getElementById(id), status=$('edit-profile-status');
- const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}};
+ const read=()=>{try{return JSON.parse(store.getItem(key)||'null')}catch{return null}};
  let session=window.MUVYAuth?.getSession()||read();
  if(!session?.email){window.location.replace('login.html');return;}
  const emailName=session.email.split('@')[0].replace(/[._-]+/g,' ');
  $('edit-name').value=session.name||emailName; $('edit-email').value=session.email;
- $('edit-phone').value=session.phone||''; $('edit-avatar-url').value=session.avatarUrl||session.profileImage||'';
+ $('edit-phone').value=session.phone||''; $('edit-avatar-url').value=session.avatarUrl||'';
  $('edit-profile-display-name').textContent=$('edit-name').value; $('edit-profile-display-email').textContent=session.email;
  form.addEventListener('submit',event=>{
   event.preventDefault(); if(!form.reportValidity())return;

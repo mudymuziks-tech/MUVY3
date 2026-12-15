@@ -11,7 +11,7 @@
 <div class="muvy-shell" id="home">
   <header class="muvy-header">
     <div class="brand-side"><button class="menu-trigger" id="app-menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="app-menu-panel"><span></span><span></span><span></span></button><a class="muvy-wordmark" href="home.html" aria-label="MUVY home">MU<span>V</span>Y</a></div>
-    <div class="header-actions"><a class="avatar-link" href="profile.html" aria-label="Your profile"><span class="avatar-fallback">M</span></a></div>
+    <div class="header-actions"><a class="avatar-link" href="profile.html" aria-label="Your profile"><span class="avatar-fallback" data-muvy-avatar aria-hidden="true">M</span></a></div>
   </header>
   <nav class="muvy-menu" id="app-menu-panel" hidden aria-label="Secondary navigation">
   </nav>
@@ -64,5 +64,5 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <dialog class="capture-dialog" id="capture-dialog" aria-labelledby="capture-title"><div class="capture-sheet"><div class="capture-heading"><div><p class="capture-eyebrow">Identify a movie</p><h2 id="capture-title">Choose how to capture</h2></div><button class="capture-close" id="capture-close" type="button">Close</button></div><div class="capture-options" id="capture-options"><button class="capture-option" id="screen-record-option" type="button"><span class="capture-option-icon">▣</span><span><strong>Screen capture</strong><small>Record the movie playing on your screen.</small></span></button><button class="capture-option" id="back-camera-option" type="button"><span class="capture-option-icon">◎</span><span><strong>Open back camera</strong><small>Capture a scene from another screen.</small></span></button></div><div class="capture-live" id="capture-live" hidden><div class="capture-preview"><video id="capture-video" playsinline muted></video><p id="capture-preview-empty">Your preview will appear here.</p></div><p class="capture-status" id="capture-status" role="status" aria-live="polite"></p><div class="capture-controls"><button class="capture-secondary" id="stop-capture" type="button" hidden>Stop capture</button><button class="capture-secondary" id="camera-record" type="button" hidden>Record clip</button><button class="capture-primary" id="identify-capture" type="button" hidden>Identify clip</button></div></div></div></dialog>
 </div>
-<script src="api-config.js" defer></script><script src="i18n.js" defer></script><script src="auth.js" defer></script><script src="movie-cards.js" defer></script><script src="muvy-app.js" defer></script><script src="navigation.js" defer></script><script src="back.js" defer></script><script src="theme.js" defer></script>
+<script src="api-config.js" defer></script><script src="i18n.js" defer></script><script src="auth.js" defer></script><script src="avatar.js" defer></script><script src="movie-cards.js" defer></script><script src="muvy-app.js" defer></script><script src="navigation.js" defer></script><script src="back.js" defer></script><script src="theme.js" defer></script>
 </body></html>

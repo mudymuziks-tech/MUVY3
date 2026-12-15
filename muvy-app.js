@@ -34,7 +34,7 @@
   let menuCloseTimer;
   const menuMarkup = `
     <div class="menu-brand-row"><a class="menu-wordmark" href="home.html" aria-label="MUVY home">MU<span>V</span>Y</a><button class="menu-close" type="button" aria-label="Close menu">×</button></div>
-    <a class="menu-account" href="profile.html"><span class="menu-avatar" data-menu-avatar aria-hidden="true">M</span><span class="menu-account-copy"><strong data-menu-name>My Profile</strong><small data-menu-account-detail></small></span><span class="menu-account-arrow" aria-hidden="true">›</span></a>
+    <a class="menu-account" href="profile.html"><span class="menu-avatar" data-menu-avatar data-muvy-avatar aria-hidden="true">M</span><span class="menu-account-copy"><strong data-menu-name>My Profile</strong><small data-menu-account-detail></small></span><span class="menu-account-arrow" aria-hidden="true">›</span></a>
     <div class="menu-divider" aria-hidden="true"></div>
     <a class="menu-option" href="settings.html#premium"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.6-4.5 6.4-.9z" fill="currentColor"/></svg><span>Upgrade Plan</span></a>
     <a class="menu-option" href="watchlist.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.75A1.75 1.75 0 0 1 7.75 2h8.5A1.75 1.75 0 0 1 18 3.75V22l-6-3.8L6 22z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Bookmarks</span></a>
@@ -55,7 +55,7 @@
     const menuAvatar=menuPanel.querySelector('[data-menu-avatar]');
     if(accountName)menuName.textContent=accountName;
     if(account?.email)menuDetail.textContent=account.email;
-    if(accountName)menuAvatar.textContent=accountName.slice(0,1).toUpperCase();
+    window.MUVYAvatar?.render(menuAvatar,account);
     menuPanel.hidden=true;
     menuPanel.inert=true;
     menuPanel.setAttribute('aria-hidden','true');

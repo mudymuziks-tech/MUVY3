@@ -13,3 +13,25 @@
 .account-profile-identity{min-width:0;flex:1}
 html[data-theme=light] .avatar-camera-button{border-color:#fff}
 @media(max-width:520px){.profile-photo-control{width:68px;height:68px;flex-basis:68px}.avatar-camera-button{width:27px;height:27px}}
+
+/* Edit-profile identity follows the same centered avatar/name/email arrangement. */
+.account-profile-preview{flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.account-profile-preview .account-profile-identity{display:grid;justify-items:center;width:100%;gap:5px}
+.account-profile-preview .account-profile-identity strong,.account-profile-preview .account-profile-identity span{max-width:100%;overflow-wrap:anywhere;text-align:center}
+.account-profile-preview .account-profile-identity .avatar-upload-status{min-height:0}
+/* The settings bottom navigation is a viewport-wide fixed bar, not a centered floating pill. */
+.settings-bottom-nav,.settings-bottom-nav.floating-nav{
+ position:fixed!important;z-index:60!important;right:0!important;bottom:0!important;left:0!important;
+ width:100%!important;max-width:none!important;min-height:64px!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important;
+ margin:0!important;border:0!important;border-top:1px solid rgba(203,218,239,.12)!important;
+ border-radius:0!important;transform:none!important;
+}
+.settings-bottom-nav a{min-height:48px!important}
+@media(min-width:700px){
+ .settings-bottom-nav,.settings-bottom-nav.floating-nav{
+  right:0!important;left:0!important;bottom:0!important;width:100%!important;
+  border-radius:0!important;transform:none!important;
+ }
+}

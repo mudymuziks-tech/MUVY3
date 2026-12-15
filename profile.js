@@ -3,6 +3,7 @@ const account = window.MUVYAuth?.getSession();
 if (account) {
   document.getElementById('profile-name').textContent = account.name || window.MUVYLocale?.t('MUVY Member') || 'MUVY Member';
   document.getElementById('profile-email').textContent = account.email || '';
+  window.MUVYAvatar?.renderAll(account);
 }
 
 const profileLanguageName = document.getElementById('profile-language-name');
